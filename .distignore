@@ -36,3 +36,11 @@
 /languages/*.po
 /languages/*.mo
 /STATUS.md
+
+# Session notes and agent config never ship.
+/HANDOFF.md
+/CLAUDE.md
+/AGENTS.md
+/.claude
+/.agents
+/.cursor
