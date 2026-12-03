@@ -124,6 +124,7 @@ final class OrderColumn implements HasHooks
         $badgeClass = match ($st) {
             'pending'   => 'status-pending',
             'accepted'  => 'status-completed',
+            'partial'   => 'status-completed',
             'rejected'  => 'status-failed',
             'processed' => 'status-processing',
             'cancelled' => 'status-cancelled',

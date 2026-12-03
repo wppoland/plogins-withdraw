@@ -27,6 +27,8 @@ use Withdraw\Service\RequestRepository;
 defined('ABSPATH') || exit;
 
 $withdraw_id = (int) $withdraw_request->id;
+// Each line's decision is shown only when the shop decided line by line.
+$withdraw_per_line = RequestRepository::itemOutcomes($withdraw_request) !== [];
 ?>
 <div class="withdraw-form withdraw-status">
     <h3 class="withdraw-form__heading">
@@ -70,7 +72,12 @@ $withdraw_id = (int) $withdraw_request->id;
         <ul class="withdraw-form__summary">
             <?php foreach ($withdraw_items as $withdraw_item) : ?>
                 <?php if (is_array($withdraw_item)) : ?>
-                    <li><?php echo esc_html((string) ($withdraw_item['name'] ?? '')); ?> &times; <?php echo (int) ($withdraw_item['qty'] ?? 0); ?></li>
+                    <li>
+                        <?php echo esc_html((string) ($withdraw_item['name'] ?? '')); ?> &times; <?php echo (int) ($withdraw_item['qty'] ?? 0); ?>
+                        <?php if ($withdraw_per_line) : ?>
+                            <br><strong><?php echo esc_html(RequestRepository::outcomeText((string) ($withdraw_item['resolution'] ?? ''), (string) ($withdraw_item['resolution_note'] ?? ''))); ?></strong>
+                        <?php endif; ?>
+                    </li>
                 <?php endif; ?>
             <?php endforeach; ?>
         </ul>

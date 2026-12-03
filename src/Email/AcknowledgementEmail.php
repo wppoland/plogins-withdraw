@@ -71,6 +71,19 @@ final class AcknowledgementEmail extends AbstractWithdrawEmail
             return;
         }
 
+        /**
+         * Filters whether this declaration's acknowledgement is sent.
+         *
+         * False when the shop records a declaration and unticks "Send the
+         * acknowledgement".
+         *
+         * @param bool   $send    Whether to send.
+         * @param object $request The withdrawal request row.
+         */
+        if (! apply_filters('withdraw/send_acknowledgement', true, $this->request)) {
+            return;
+        }
+
         $this->pdfPath = $this->unverified() ? '' : $this->writePdf();
         $sent          = $this->dispatch();
         $this->deletePdf();

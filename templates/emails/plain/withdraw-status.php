@@ -10,6 +10,7 @@
  * @var string         $body_text
  * @var string         $admin_note
  * @var string         $status_url
+ * @var list<array{name:string, qty:int, resolution:string, note:string}> $item_outcomes
  * @var string         $email_heading
  * @var string         $additional_content
  * @var bool           $plain_text
@@ -28,6 +29,13 @@ echo esc_html($body_text) . "\n\n";
 
 if ($admin_note !== '') {
     echo esc_html($admin_note) . "\n\n";
+}
+
+if (! empty($item_outcomes)) {
+    foreach ($item_outcomes as $withdraw_line) {
+        echo '- ' . esc_html(sprintf('%s x%d: %s', $withdraw_line['name'], $withdraw_line['qty'], \Withdraw\Service\RequestRepository::outcomeText($withdraw_line['resolution'], $withdraw_line['note']))) . "\n";
+    }
+    echo "\n";
 }
 
 echo esc_html(sprintf(

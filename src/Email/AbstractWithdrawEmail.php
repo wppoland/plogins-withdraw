@@ -119,7 +119,10 @@ abstract class AbstractWithdrawEmail extends \WC_Email
     /**
      * Items as they were declared, decoded from the row.
      *
-     * @return list<array{name:string, qty:int}>
+     * `outcome` is the line's decision as the customer reads it, empty unless
+     * the shop decided line by line.
+     *
+     * @return list<array{name:string, qty:int, outcome:string}>
      */
     protected function items(): array
     {
@@ -128,14 +131,16 @@ abstract class AbstractWithdrawEmail extends \WC_Email
             return [];
         }
 
-        $items = [];
+        $perLine = is_object($this->request) && RequestRepository::itemOutcomes($this->request) !== [];
+        $items   = [];
         foreach ($decoded as $item) {
             if (! is_array($item)) {
                 continue;
             }
             $items[] = [
-                'name' => (string) ($item['name'] ?? ''),
-                'qty'  => (int) ($item['qty'] ?? 0),
+                'name'    => (string) ($item['name'] ?? ''),
+                'qty'     => (int) ($item['qty'] ?? 0),
+                'outcome' => $perLine ? RequestRepository::outcomeText((string) ($item['resolution'] ?? ''), (string) ($item['resolution_note'] ?? '')) : '',
             ];
         }
 

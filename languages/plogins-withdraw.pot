@@ -2,66 +2,66 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Plogins Withdraw - Right of Withdrawal Button for WooCommerce 1.13.2\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plogins-withdraw\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T14:32:02+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-03T06:56:11+00:00\n"
+"Project-Id-Version: Withdraw - Right of Withdrawal Button for WooCommerce 1.14.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/withdraw\n"
 "X-Domain: plogins-withdraw\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: plogins-withdraw.php
-msgid "Plogins Withdraw - Right of Withdrawal Button for WooCommerce"
+#: plogins-withdraw.php:6
+msgid "Withdraw - Right of Withdrawal Button for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: plogins-withdraw.php
+#: plogins-withdraw.php:7
 msgid "https://plogins.com/plogins-withdraw/"
 msgstr ""
 
 #. Description of the plugin
-#: plogins-withdraw.php
+#: plogins-withdraw.php:8
 msgid "EU right-of-withdrawal button and form (Directive 2023/2673, Art. 11a): let customers submit full or partial withdrawal requests for their orders, with an admin log and email notifications."
 msgstr ""
 
 #. Author of the plugin
-#: plogins-withdraw.php
+#: plogins-withdraw.php:12
 msgid "WPPoland"
 msgstr ""
 
 #. Author URI of the plugin
-#: plogins-withdraw.php
+#: plogins-withdraw.php:13
 msgid "https://wppoland.com"
 msgstr ""
 
 #: plogins-withdraw.php:55
-msgid "Plogins Withdraw requires WooCommerce to be installed and active."
+msgid "Withdraw requires WooCommerce to be installed and active."
 msgstr ""
 
 #: src/Admin/OrderColumn.php:66
 #: src/Admin/OrderColumn.php:72
-#: src/Admin/Settings.php:70
 #: src/Admin/Settings.php:71
+#: src/Admin/Settings.php:72
 #: src/Frontend/RequestStatus.php:169
 #: src/Migrator.php:74
 msgid "Withdrawal"
 msgstr ""
 
 #. translators: %d: withdrawal request id
-#: src/Admin/OrderColumn.php:139
-#: src/Admin/RequestsAdmin.php:488
+#: src/Admin/OrderColumn.php:140
+#: src/Admin/RequestsAdmin.php:648
 #: src/Service/AcknowledgementPdf.php:115
-#: templates/withdraw-request-status.php:36
+#: templates/withdraw-request-status.php:38
 #, php-format
 msgid "Withdrawal request #%d"
 msgstr ""
 
-#: src/Admin/OrderColumn.php:147
+#: src/Admin/OrderColumn.php:148
 msgid "Submitted after deadline"
 msgstr ""
 
@@ -97,60 +97,77 @@ msgstr ""
 msgid "The exclusion only applies to items whose supply has begun. WooCommerce cannot see downloads it did not serve itself, so files delivered by email or through an external portal always read as not downloaded."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:38
-#: src/Admin/RequestsAdmin.php:39
-#: src/Admin/RequestsAdmin.php:312
-#: src/Admin/Settings.php:89
+#: src/Admin/RequestsAdmin.php:53
+msgid "Withdrawal declarations"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:65
+msgid "No withdrawal declarations on this order."
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:82
+#: src/Admin/RequestsAdmin.php:472
+#: src/Admin/RequestsAdmin.php:863
+msgid "Add declaration"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:92
+#: src/Admin/RequestsAdmin.php:143
+#: src/Admin/RequestsAdmin.php:245
+#: src/Admin/RequestsAdmin.php:308
+#: src/Admin/RequestsAdmin.php:331
+msgid "Permission denied."
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:177
+#: src/Admin/RequestsAdmin.php:178
+#: src/Admin/RequestsAdmin.php:471
+#: src/Admin/Settings.php:90
 msgid "Withdrawal Requests"
 msgstr ""
 
 #. translators: 1: request id, 2: new status
-#: src/Admin/RequestsAdmin.php:78
+#: src/Admin/RequestsAdmin.php:217
 #, php-format
 msgid "Withdrawal declaration #%1$d marked as %2$s."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:106
-#: src/Admin/RequestsAdmin.php:162
-#: src/Admin/RequestsAdmin.php:185
-msgid "Permission denied."
-msgstr ""
-
-#: src/Admin/RequestsAdmin.php:314
+#: src/Admin/RequestsAdmin.php:474
 msgid "Export CSV"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:318
+#: src/Admin/RequestsAdmin.php:478
+#: src/Admin/RequestsAdmin.php:667
 msgid "Status updated."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:323
+#: src/Admin/RequestsAdmin.php:483
 msgid "All"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:335
-#: src/Admin/RequestsAdmin.php:337
+#: src/Admin/RequestsAdmin.php:495
+#: src/Admin/RequestsAdmin.php:497
 msgid "Search requests"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:336
+#: src/Admin/RequestsAdmin.php:496
 msgid "Email or order number"
 msgstr ""
 
 #. translators: %s: number of withdrawal requests
-#: src/Admin/RequestsAdmin.php:347
+#: src/Admin/RequestsAdmin.php:507
 #, php-format
 msgid "%s request"
 msgid_plural "%s requests"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/RequestsAdmin.php:368
+#: src/Admin/RequestsAdmin.php:528
 msgid "ID"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:369
-#: src/Admin/RequestsAdmin.php:503
+#: src/Admin/RequestsAdmin.php:529
+#: src/Admin/RequestsAdmin.php:673
 #: src/Service/AcknowledgementPdf.php:80
 #: templates/emails/withdraw-accepted.php:63
 #: templates/emails/withdraw-new-request.php:49
@@ -159,33 +176,33 @@ msgstr ""
 msgid "Order"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:370
-#: src/Admin/RequestsAdmin.php:531
+#: src/Admin/RequestsAdmin.php:530
+#: src/Admin/RequestsAdmin.php:701
 #: templates/emails/withdraw-new-request.php:59
 msgid "Customer"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:371
-#: src/Admin/RequestsAdmin.php:564
+#: src/Admin/RequestsAdmin.php:531
+#: src/Admin/RequestsAdmin.php:738
 #: src/Service/AcknowledgementPdf.php:91
 #: templates/myaccount/withdraw-requests.php:44
 #: templates/myaccount/withdraw-requests.php:67
 msgid "Items"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:372
+#: src/Admin/RequestsAdmin.php:532
 #: src/Service/WithdrawPrivacyService.php:79
 #: templates/myaccount/withdraw-requests.php:42
 #: templates/myaccount/withdraw-requests.php:57
 msgid "Date"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:373
-#: src/Admin/RequestsAdmin.php:550
+#: src/Admin/RequestsAdmin.php:533
+#: src/Admin/RequestsAdmin.php:724
 msgid "Refund due"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:374
+#: src/Admin/RequestsAdmin.php:534
 #: src/Service/AcknowledgementPdf.php:81
 #: src/Service/WithdrawPrivacyService.php:77
 #: templates/myaccount/withdraw-requests.php:45
@@ -193,64 +210,74 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:382
+#: src/Admin/RequestsAdmin.php:542
 msgid "No withdrawal requests match this filter."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:383
+#: src/Admin/RequestsAdmin.php:543
 msgid "No withdrawal requests yet."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:399
+#: src/Admin/RequestsAdmin.php:559
 msgid "Not matched"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:413
-#: src/Admin/Settings.php:220
+#: src/Admin/RequestsAdmin.php:573
+#: src/Admin/Settings.php:222
 msgid "After the deadline"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:421
-#: src/Admin/RequestsAdmin.php:557
+#: src/Admin/RequestsAdmin.php:581
+#: src/Admin/RequestsAdmin.php:731
 msgid "Overdue"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:467
+#: src/Admin/RequestsAdmin.php:627
 msgid "Withdrawal request"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:468
+#: src/Admin/RequestsAdmin.php:628
 msgid "That request no longer exists."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:469
+#: src/Admin/RequestsAdmin.php:629
 msgid "Back to the request log"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:493
+#: src/Admin/RequestsAdmin.php:653
+#: src/Admin/RequestsAdmin.php:864
 msgid "Back to the log"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:497
+#: src/Admin/RequestsAdmin.php:657
 msgid "Say why before rejecting. The reason is printed in the email the customer receives, and it is what your own records will show if the decision is ever questioned."
 msgstr ""
 
+#: src/Admin/RequestsAdmin.php:661
+msgid "Decide every item, and give a reason for each one you reject. Nothing was saved."
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:665
+msgid "Declaration recorded."
+msgstr ""
+
 #. translators: %s: order number as the customer typed it
-#: src/Admin/RequestsAdmin.php:509
+#: src/Admin/RequestsAdmin.php:679
 #, php-format
 msgid "Not matched to an order. The customer gave: %s"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:520
+#: src/Admin/RequestsAdmin.php:690
 msgid "Deadline"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:521
+#: src/Admin/RequestsAdmin.php:691
 #: src/Service/WithdrawalService.php:394
+#: src/Service/WithdrawalService.php:481
 msgid "Submitted after the withdrawal deadline. Check the delivery date before you decide."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:526
+#: src/Admin/RequestsAdmin.php:696
 #: src/Service/WithdrawPrivacyService.php:75
 #: templates/emails/withdraw-new-request.php:54
 #: templates/form-items.php:63
@@ -258,434 +285,581 @@ msgstr ""
 msgid "Name on the contract"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:535
+#: src/Admin/RequestsAdmin.php:705
+#: src/Admin/RequestsAdmin.php:923
+#: src/Frontend/RequestStatus.php:269
+#: src/Service/AcknowledgementPdf.php:79
+msgid "Received"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:709
 #: templates/emails/withdraw-accepted.php:68
 #: templates/emails/withdraw-new-request.php:64
 msgid "Declared on"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:539
+#: src/Admin/RequestsAdmin.php:713
 msgid "Receipt hash"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:542
+#: src/Admin/RequestsAdmin.php:716
 msgid "SHA-256 digest of the declaration record for verification (Article 11a(4))."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:546
+#: src/Admin/RequestsAdmin.php:720
 msgid "Last updated"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:553
+#: src/Admin/RequestsAdmin.php:727
 msgid "Nothing outstanding."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:559
+#: src/Admin/RequestsAdmin.php:733
 msgid "Article 13(1): 14 days from the day the customer told you, and the refund includes the standard delivery cost they paid."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:572
+#: src/Admin/RequestsAdmin.php:742
+#: src/Admin/RequestsAdmin.php:948
 msgid "Reason given"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:578
+#: src/Admin/RequestsAdmin.php:748
 msgid "None given. A reason is never required."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:583
+#: src/Admin/RequestsAdmin.php:753
 #: src/Service/WithdrawPrivacyService.php:76
 msgid "Declaration"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:590
+#: src/Admin/RequestsAdmin.php:760
 msgid "Recorded before 1.4.0, when the declaration was not stored. The acknowledgement email sent at the time carries it."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:596
+#: src/Admin/RequestsAdmin.php:766
 msgid "Status and your note"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:632
+#: src/Admin/RequestsAdmin.php:806
+#: src/Admin/RequestsAdmin.php:903
+msgid "Item"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:807
+#: src/Admin/RequestsAdmin.php:817
+msgid "Decision"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:808
+#: src/Admin/RequestsAdmin.php:823
+msgid "Reason (required to reject)"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:818
+msgid "Not decided"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:819
+msgid "Accept"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:820
+msgid "Reject"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:829
+msgid "Note to the customer (optional)"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:832
+msgid "Accepting every item accepts the request, rejecting every item rejects it, and a mix marks it partially accepted. The customer gets the matching email with each item's decision."
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:833
+msgid "Save item decisions"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:852
+msgid "No order with that number."
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:853
+msgid "Give the consumer's name and a valid email address."
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:854
+msgid "Choose how the declaration reached you."
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:855
+msgid "Give the date and time you received the declaration. It cannot be in the future."
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:856
+msgid "Enter a quantity for at least one item that is still open."
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:865
+msgid "Record a withdrawal declaration that reached you outside the online form. It is logged like any other request, written to the order notes, and every deadline counts from the date you received it."
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:875
+#: templates/form-lookup.php:66
+#: templates/form-unmatched.php:74
+msgid "Order number"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:877
+msgid "Find order"
+msgstr ""
+
+#. translators: %s: order number
+#: src/Admin/RequestsAdmin.php:896
+#, php-format
+msgid "Order #%s"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:904
+msgid "Still open"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:905
+msgid "Quantity declared"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:933
+msgid "Date and time received"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:936
+msgid "When the declaration reached you, for a letter the day it arrived. The refund and return deadlines count from this moment."
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:940
+msgid "Name of consumer"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:944
+msgid "Email"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:952
+msgid "Acknowledgement"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:953
+msgid "Email the customer the usual acknowledgement with a copy of the declaration"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:956
+msgid "Record declaration"
+msgstr ""
+
+#: src/Admin/RequestsAdmin.php:989
 msgid "Why. Required to reject, and printed in the email the customer receives."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:634
+#: src/Admin/RequestsAdmin.php:991
 msgid "Why (needed to reject)"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:636
+#: src/Admin/RequestsAdmin.php:993
 msgid "Save"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:643
+#: src/Admin/RequestsAdmin.php:1000
 msgid "Mark this request as cancelled by the customer? This cannot be undone."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:643
+#: src/Admin/RequestsAdmin.php:1000
 msgid "Customer cancelled (by post or phone)"
 msgstr ""
 
-#: src/Admin/Settings.php:60
+#: src/Admin/Settings.php:61
 msgid "Withdraw created a draft withdrawal page with the form. Customers cannot reach the withdrawal function until you review and publish it."
 msgstr ""
 
-#: src/Admin/Settings.php:62
+#: src/Admin/Settings.php:63
 msgid "Review the withdrawal page"
 msgstr ""
 
-#: src/Admin/Settings.php:88
+#: src/Admin/Settings.php:89
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Settings.php:90
-#: src/Admin/Settings.php:334
+#: src/Admin/Settings.php:91
+#: src/Admin/Settings.php:351
 msgid "Emails"
 msgstr ""
 
-#: src/Admin/Settings.php:183
+#: src/Admin/Settings.php:185
 msgid "Right of Withdrawal"
 msgstr ""
 
-#: src/Admin/Settings.php:184
+#: src/Admin/Settings.php:186
 msgid "Complies with EU Directive 2023/2673 (Art. 11a): an easy withdrawal function letting customers declare a full or partial withdrawal for their orders. Requests are logged under WooCommerce > Withdrawal Requests."
 msgstr ""
 
-#: src/Admin/Settings.php:187
+#: src/Admin/Settings.php:189
 msgid "Requests:"
 msgstr ""
 
 #. translators: 1: pending, 2: accepted, 3: processed, 4: rejected
-#: src/Admin/Settings.php:191
+#: src/Admin/Settings.php:193
 #, php-format
 msgid "%1$d pending, %2$d accepted, %3$d processed, %4$d rejected"
 msgstr ""
 
-#: src/Admin/Settings.php:198
+#: src/Admin/Settings.php:200
 msgid "View requests"
 msgstr ""
 
-#: src/Admin/Settings.php:207
+#: src/Admin/Settings.php:209
 msgid "General"
 msgstr ""
 
-#: src/Admin/Settings.php:210
+#: src/Admin/Settings.php:212
 msgid "Withdrawal period (days)"
 msgstr ""
 
-#: src/Admin/Settings.php:212
+#: src/Admin/Settings.php:214
 msgid "Statutory minimum is 14 days from the day the customer receives the goods. For services and digital content it is 14 days from the day the contract is concluded, so an order of only virtual products counts from the day it was placed. The order has no delivery date, so for goods the plugin counts from the day the order is marked completed (or created, if it never was); a shipping plugin can supply the real date through the withdraw/delivery_date filter. The start day is not counted, the period ends at midnight of its last day, and a last day on a Saturday or Sunday moves to the Monday (Regulation 1182/71, Art. 3)."
 msgstr ""
 
-#: src/Admin/Settings.php:215
+#: src/Admin/Settings.php:217
 msgid "Extra days (grace)"
 msgstr ""
 
-#: src/Admin/Settings.php:217
+#: src/Admin/Settings.php:219
 msgid "Days added after the statutory period ends, for example to cover shipping time when orders are completed at dispatch rather than at delivery."
 msgstr ""
 
-#: src/Admin/Settings.php:222
+#: src/Admin/Settings.php:224
 msgid "Refuse the declaration"
 msgstr ""
 
-#: src/Admin/Settings.php:223
+#: src/Admin/Settings.php:225
 msgid "Accept it and flag it as late"
 msgstr ""
 
-#: src/Admin/Settings.php:225
+#: src/Admin/Settings.php:227
 msgid "A withdrawal counts as in time if the customer sent it before the period expired (Directive 2011/83/EU, Art. 11a(5)), and for goods the period runs from delivery (Art. 9(2)(b)). If your completion date can be earlier than delivery, accept late declarations and judge each one against the real delivery date. Links in My Account and in emails still disappear at the deadline."
 msgstr ""
 
-#: src/Admin/Settings.php:231
+#: src/Admin/Settings.php:233
 msgid "Form page"
 msgstr ""
 
-#: src/Admin/Settings.php:234
+#: src/Admin/Settings.php:236
 msgid "Withdrawal form page"
 msgstr ""
 
-#: src/Admin/Settings.php:240
+#: src/Admin/Settings.php:242
 msgid "Select a page"
 msgstr ""
 
-#: src/Admin/Settings.php:246
+#: src/Admin/Settings.php:248
 msgid "Create a page with the [withdraw_form] shortcode, then select it here so the My Account button can link to it."
 msgstr ""
 
-#: src/Admin/Settings.php:255
+#: src/Admin/Settings.php:257
 msgid "Eligibility"
 msgstr ""
 
-#: src/Admin/Settings.php:256
+#: src/Admin/Settings.php:258
 msgid "Customers can only submit a withdrawal for orders in one of these statuses. If none are checked, Completed and Processing are used."
 msgstr ""
 
-#: src/Admin/Settings.php:269
+#: src/Admin/Settings.php:271
 msgid "No status checked: Completed and Processing will be saved instead."
 msgstr ""
 
-#: src/Admin/Settings.php:274
+#: src/Admin/Settings.php:276
 msgid "Where the function appears"
 msgstr ""
 
-#: src/Admin/Settings.php:279
+#: src/Admin/Settings.php:281
 msgid "Show a withdrawal link in the site footer"
 msgstr ""
 
-#: src/Admin/Settings.php:281
+#: src/Admin/Settings.php:283
 msgid "The order view only reaches a signed-in customer looking at that order. Article 11a asks for the function to be easily accessible for the whole withdrawal period, so a footer link, a menu item or the [withdraw_link] shortcode on a legal page covers the shoppers the order view does not."
 msgstr ""
 
-#: src/Admin/Settings.php:284
+#: src/Admin/Settings.php:286
 #: src/Frontend/WithdrawLink.php:64
 msgid "Link text"
 msgstr ""
 
-#: src/Admin/Settings.php:285
+#: src/Admin/Settings.php:287
 #: src/Frontend/WithdrawLink.php:149
 msgid "Withdraw from contract here"
 msgstr ""
 
-#: src/Admin/Settings.php:286
+#: src/Admin/Settings.php:288
 msgid "Leave empty for the statutory wording. Article 11a(1) prescribes \"withdraw from contract here\" or an unambiguous equivalent, so if you change it, keep it unambiguous."
 msgstr ""
 
-#: src/Admin/Settings.php:292
+#: src/Admin/Settings.php:294
 msgid "Guest access"
 msgstr ""
 
-#: src/Admin/Settings.php:297
+#: src/Admin/Settings.php:299
 msgid "Email a one-time link instead of opening the form straight away"
 msgstr ""
 
-#: src/Admin/Settings.php:299
+#: src/Admin/Settings.php:301
 msgid "Off by default: a customer opens the form with their order number and billing email. Turn this on and the form emails a one-time link to the order billing address instead, so knowing the order number is not enough. Signed-in customers reaching the form from My Account are never asked for a link. This makes the withdrawal function depend on your shop outgoing email working."
 msgstr ""
 
-#: src/Admin/Settings.php:304
+#: src/Admin/Settings.php:306
 msgid "Accept declarations that match no order"
 msgstr ""
 
-#: src/Admin/Settings.php:306
+#: src/Admin/Settings.php:308
 msgid "When the order number and email match no order (a typo, or a different address), the customer can still send the declaration with a description of the goods. It is logged as not matched, without an order. You get the full declaration by email; the customer gets a short acknowledgement with the date, time and receipt code but none of the text they typed, because the address is unverified. Match it to the order and reply yourself. A status you set on it is emailed to the address the customer gave."
 msgstr ""
 
-#: src/Admin/Settings.php:309
+#: src/Admin/Settings.php:311
 msgid "This site is not served over HTTPS. The one-time link travels in a page address and in a form field, so anyone able to watch the connection can read it."
 msgstr ""
 
-#: src/Admin/Settings.php:315
-msgid "Digital content"
+#: src/Admin/Settings.php:317
+msgid "Order status"
 msgstr ""
 
 #: src/Admin/Settings.php:320
-msgid "Ask for Article 16(m) consent at checkout for downloadable products"
+msgid "Move the order to the \"Withdrawal\" status"
 msgstr ""
 
 #: src/Admin/Settings.php:322
-msgid "Adds one optional, unticked checkbox to the checkout when the cart contains a downloadable product. It carries both halves of Article 16(m): the request to start supply immediately and the acknowledgement of losing the right of withdrawal. Once a file has actually been downloaded, that item stops being withdrawable. Virtual products that are not downloadable are services and are not covered."
+msgid "Never (the status is not added)"
 msgstr ""
 
-#: src/Admin/Settings.php:325
-msgid "The box is never required. A customer who declines keeps the right of withdrawal and still gets the download, because WooCommerce grants download access regardless. That is the law working as intended, not a fault: consent that is a condition of purchase is not freely given, and would not hold up as an exclusion."
+#: src/Admin/Settings.php:323
+msgid "When a declaration is accepted in full"
 msgstr ""
 
-#: src/Admin/Settings.php:328
-msgid "Turning this back off restores the right of withdrawal on past orders too. Granting a withdrawal you could have refused is always lawful; honouring consent from a feature you have switched off would be the surprising outcome."
+#: src/Admin/Settings.php:324
+msgid "When a declaration is marked processed"
+msgstr ""
+
+#: src/Admin/Settings.php:326
+msgid "Adds a \"Withdrawal\" order status and moves the order to it, with an order note, at the step you choose. A partly accepted declaration never moves the order, because the customer keeps some of the goods. Analytics are left alone: the refund you make in the order screen is what changes the figures. Once an order has used the status it stays available even if you switch this off, so such orders do not drop out of the order list."
+msgstr ""
+
+#: src/Admin/Settings.php:332
+msgid "Digital content"
 msgstr ""
 
 #: src/Admin/Settings.php:337
-msgid "Notification email"
+msgid "Ask for Article 16(m) consent at checkout for downloadable products"
 msgstr ""
 
 #: src/Admin/Settings.php:339
-msgid "Where new-request notifications are sent. Leave empty to use the site admin email. The customer always gets a confirmation at their own address."
+msgid "Adds one optional, unticked checkbox to the checkout when the cart contains a downloadable product. It carries both halves of Article 16(m): the request to start supply immediately and the acknowledgement of losing the right of withdrawal. Once a file has actually been downloaded, that item stops being withdrawable. Virtual products that are not downloadable are services and are not covered."
 msgstr ""
 
 #: src/Admin/Settings.php:342
+msgid "The box is never required. A customer who declines keeps the right of withdrawal and still gets the download, because WooCommerce grants download access regardless. That is the law working as intended, not a fault: consent that is a condition of purchase is not freely given, and would not hold up as an exclusion."
+msgstr ""
+
+#: src/Admin/Settings.php:345
+msgid "Turning this back off restores the right of withdrawal on past orders too. Granting a withdrawal you could have refused is always lawful; honouring consent from a feature you have switched off would be the surprising outcome."
+msgstr ""
+
+#: src/Admin/Settings.php:354
+msgid "Notification email"
+msgstr ""
+
+#: src/Admin/Settings.php:356
+msgid "Where new-request notifications are sent. Leave empty to use the site admin email. The customer always gets a confirmation at their own address."
+msgstr ""
+
+#: src/Admin/Settings.php:359
 msgid "Every message this plugin sends is a WooCommerce email: same template, same logo, same footer as your order emails, and each one can be reworded or switched off on its own."
 msgstr ""
 
-#: src/Admin/Settings.php:349
+#: src/Admin/Settings.php:366
 msgid "(off)"
 msgstr ""
 
-#: src/Admin/Settings.php:358
+#: src/Admin/Settings.php:375
 msgid "Returns"
 msgstr ""
 
-#: src/Admin/Settings.php:361
+#: src/Admin/Settings.php:378
 msgid "Return address"
 msgstr ""
 
-#: src/Admin/Settings.php:362
+#: src/Admin/Settings.php:379
 msgid "Printed in the message that tells the customer their withdrawal was accepted. Leave empty to use your WooCommerce store address."
 msgstr ""
 
-#: src/Admin/Settings.php:366
+#: src/Admin/Settings.php:383
 msgid "Neither this field nor your WooCommerce store address is filled in, so the acceptance message will not say where to send the goods."
 msgstr ""
 
-#: src/Admin/Settings.php:369
+#: src/Admin/Settings.php:386
 msgid "Who pays to send the goods back"
 msgstr ""
 
-#: src/Admin/Settings.php:371
+#: src/Admin/Settings.php:388
 msgid "Say nothing"
 msgstr ""
 
-#: src/Admin/Settings.php:372
+#: src/Admin/Settings.php:389
 msgid "The customer"
 msgstr ""
 
-#: src/Admin/Settings.php:373
+#: src/Admin/Settings.php:390
 msgid "We do"
 msgstr ""
 
-#: src/Admin/Settings.php:375
+#: src/Admin/Settings.php:392
 msgid "Article 14(1) only lets you charge the customer for the return if you told them so before they bought, in your withdrawal information. If you did not, the cost is yours, which is why this says nothing until you choose."
 msgstr ""
 
-#: src/Admin/Settings.php:378
+#: src/Admin/Settings.php:395
 msgid "Return cost, extra wording"
 msgstr ""
 
-#: src/Admin/Settings.php:379
+#: src/Admin/Settings.php:396
 msgid "Optional, added after the sentence above. Article 6(1)(i) wants an estimate of the cost for goods that cannot normally be sent back by post."
 msgstr ""
 
-#: src/Admin/Settings.php:380
+#: src/Admin/Settings.php:397
 msgid "For example: bulky items are collected by courier, around 40 EUR."
 msgstr ""
 
 #. translators: %s: the sentence the customer will read
-#: src/Admin/Settings.php:388
+#: src/Admin/Settings.php:405
 #, php-format
 msgid "The customer will read: %s"
 msgstr ""
 
-#: src/Admin/Settings.php:391
+#: src/Admin/Settings.php:408
 msgid "The acceptance message will not mention who pays for the return."
 msgstr ""
 
-#: src/Admin/Settings.php:395
+#: src/Admin/Settings.php:412
 msgid "Your own clock: Article 13(1) gives you 14 days from the day the customer tells you they are withdrawing to refund them, including the standard delivery cost they paid. The request log shows that date and marks it when it passes."
 msgstr ""
 
-#: src/Admin/Settings.php:401
+#: src/Admin/Settings.php:418
 msgid "Legal texts"
 msgstr ""
 
-#: src/Admin/Settings.php:404
+#: src/Admin/Settings.php:421
 msgid "Seller name"
 msgstr ""
 
-#: src/Admin/Settings.php:406
+#: src/Admin/Settings.php:423
 msgid "The trading name that appears in the model withdrawal form and the withdrawal instructions. Empty uses the site title. The address comes from your WooCommerce store address."
 msgstr ""
 
-#: src/Admin/Settings.php:409
+#: src/Admin/Settings.php:426
 msgid "Seller email"
 msgstr ""
 
-#: src/Admin/Settings.php:411
+#: src/Admin/Settings.php:428
 msgid "Seller phone"
 msgstr ""
 
-#: src/Admin/Settings.php:413
+#: src/Admin/Settings.php:430
 msgid "Annex I asks for a telephone number and email address where available, so a consumer can declare by any means."
 msgstr ""
 
-#: src/Admin/Settings.php:416
+#: src/Admin/Settings.php:433
 msgid "Your WooCommerce store address is empty, so the model withdrawal form cannot state a geographical address. Fill it in under WooCommerce, Settings, General."
 msgstr ""
 
-#: src/Admin/Settings.php:419
+#: src/Admin/Settings.php:436
 msgid "Form intro text"
 msgstr ""
 
-#: src/Admin/Settings.php:420
+#: src/Admin/Settings.php:437
 msgid "Shown above the order lookup step. Leave empty for the wording below, which is translated with the rest of the plugin."
 msgstr ""
 
-#: src/Admin/Settings.php:424
+#: src/Admin/Settings.php:441
 msgid "Model withdrawal text"
 msgstr ""
 
-#: src/Admin/Settings.php:425
+#: src/Admin/Settings.php:442
 msgid "Shown on the items step. Leave empty and the plugin generates the statutory model withdrawal form (Annex I.B) from the seller details above, in the language of the site."
 msgstr ""
 
-#: src/Admin/Settings.php:429
+#: src/Admin/Settings.php:446
 msgid "Your contracts are for"
 msgstr ""
 
-#: src/Admin/Settings.php:431
+#: src/Admin/Settings.php:448
 msgid "Goods"
 msgstr ""
 
-#: src/Admin/Settings.php:432
+#: src/Admin/Settings.php:449
 msgid "Services"
 msgstr ""
 
-#: src/Admin/Settings.php:433
+#: src/Admin/Settings.php:450
 msgid "Digital content not on a tangible medium"
 msgstr ""
 
-#: src/Admin/Settings.php:435
+#: src/Admin/Settings.php:452
 msgid "Sets the wording of the generated model texts. For services and digital content the period runs from the conclusion of the contract and the paragraphs about sending goods back are left out; for services the instructions add the paragraph on paying for what was provided. A shop that sells both goods and services or digital content writes its own text or uses the withdraw/model_instructions filter."
 msgstr ""
 
-#: src/Admin/Settings.php:438
+#: src/Admin/Settings.php:455
 msgid "The model instructions on withdrawal (Annex I.A) are pre-contractual information, so they belong on a page of their own rather than on the form. Put the [withdraw_instructions] shortcode on your terms or returns page and the plugin generates them from the same details, including your withdrawal period."
 msgstr ""
 
-#: src/Admin/Settings.php:441
+#: src/Admin/Settings.php:458
 msgid "Digital content consent, extra wording"
 msgstr ""
 
-#: src/Admin/Settings.php:442
+#: src/Admin/Settings.php:459
 msgid "Optional, and added in front of the statutory sentence rather than replacing it. The plugin refuses withdrawal for downloaded items on the strength of the acknowledgement in that sentence, so wording that only promised immediate delivery would take away a right nobody gave up. Whatever the customer sees is stored with their order, so editing this later does not rewrite what earlier customers agreed to."
 msgstr ""
 
-#: src/Admin/Settings.php:443
+#: src/Admin/Settings.php:460
 msgid "For example: these files are available the moment your payment clears."
 msgstr ""
 
 #. translators: %s: the statutory Article 16(m) consent sentence
-#: src/Admin/Settings.php:449
+#: src/Admin/Settings.php:466
 #, php-format
 msgid "The checkbox always ends with: %s"
 msgstr ""
 
-#: src/Admin/Settings.php:458
+#: src/Admin/Settings.php:475
 msgid "Ecosystem integrations"
 msgstr ""
 
-#: src/Admin/Settings.php:461
+#: src/Admin/Settings.php:478
 msgid "Redono - Returns and RMA for WooCommerce"
 msgstr ""
 
-#: src/Admin/Settings.php:465
+#: src/Admin/Settings.php:482
 msgid "Redono is active. Statutory withdrawal requests are handled here, returns and complaints in Redono."
 msgstr ""
 
 #. translators: %s: partner plugin name, linked to its search on the Add Plugins screen.
-#: src/Admin/Settings.php:472
+#: src/Admin/Settings.php:489
 #, php-format
 msgid "Install %s, a free plugin, to handle returns, repairs and warranty complaints alongside statutory 14-day withdrawals."
 msgstr ""
 
-#: src/Admin/Settings.php:481
+#: src/Admin/Settings.php:498
 msgid "Shoplex - EU Compliance for WooCommerce"
 msgstr ""
 
-#: src/Admin/Settings.php:485
+#: src/Admin/Settings.php:502
 msgid "Shoplex is active. Omnibus price history, GPSR, and local fonts run alongside Withdraw."
 msgstr ""
 
 #. translators: %s: partner plugin name, linked to its search on the Add Plugins screen.
-#: src/Admin/Settings.php:492
+#: src/Admin/Settings.php:509
 #, php-format
 msgid "Install %s, a free plugin, to handle Omnibus 30-day lowest prices, GPSR product safety, deposit schemes (Pfand) and local fonts."
 msgstr ""
@@ -697,20 +871,32 @@ msgid "%s (not matched)"
 msgstr ""
 
 #: src/Email/AcceptedEmail.php:33
-#: src/Email/AcceptedEmail.php:58
+#: src/Email/AcceptedEmail.php:89
 #: src/Service/EmailService.php:115
 msgid "Withdrawal accepted"
 msgstr ""
 
 #: src/Email/AcceptedEmail.php:34
-msgid "Sent to the customer when you accept a withdrawal. It states the return deadline, the return address and who bears the cost of sending the goods back, which is what Article 14(1) asks for. Set the address and the cost rule under WooCommerce, Withdrawal."
+msgid "Sent to the customer when you accept a withdrawal, in full or in part. It states the return deadline, the return address and who bears the cost of sending the goods back, which is what Article 14(1) asks for. Set the address and the cost rule under WooCommerce, Withdrawal."
 msgstr ""
 
-#: src/Email/AcceptedEmail.php:48
+#: src/Email/AcceptedEmail.php:59
+msgid "Your withdrawal has been partly accepted. The list below shows which items were accepted and, for any that were not, why."
+msgstr ""
+
+#: src/Email/AcceptedEmail.php:60
 msgid "Your withdrawal has been accepted."
 msgstr ""
 
-#: src/Email/AcceptedEmail.php:53
+#: src/Email/AcceptedEmail.php:71
+msgid "Your withdrawal for order #{order_number} has been partly accepted"
+msgstr ""
+
+#: src/Email/AcceptedEmail.php:78
+msgid "Withdrawal partly accepted"
+msgstr ""
+
+#: src/Email/AcceptedEmail.php:84
 msgid "Your withdrawal for order #{order_number} has been accepted"
 msgstr ""
 
@@ -746,7 +932,7 @@ msgid "Your withdrawal link"
 msgstr ""
 
 #: src/Email/AcknowledgementEmail.php:30
-#: src/Email/AcknowledgementEmail.php:180
+#: src/Email/AcknowledgementEmail.php:193
 #: src/Service/EmailService.php:113
 #: templates/form-unmatched.php:24
 msgid "Withdrawal declaration received"
@@ -757,23 +943,23 @@ msgid "Sent to the customer the moment a withdrawal declaration is recorded. It 
 msgstr ""
 
 #. translators: %d: withdrawal request id
-#: src/Email/AcknowledgementEmail.php:86
+#: src/Email/AcknowledgementEmail.php:99
 #, php-format
 msgid "The withdrawal acknowledgement for declaration #%d could not be delivered. The declaration itself is recorded."
 msgstr ""
 
-#: src/Email/AcknowledgementEmail.php:169
+#: src/Email/AcknowledgementEmail.php:182
 msgid "We received your withdrawal declaration"
 msgstr ""
 
-#: src/Email/AcknowledgementEmail.php:175
+#: src/Email/AcknowledgementEmail.php:188
 #: src/Email/ProcessedEmail.php:33
 #: src/Email/RejectedEmail.php:33
 #: src/Email/UnderReviewEmail.php:38
 msgid "Your withdrawal request for order #{order_number}"
 msgstr ""
 
-#: src/Email/AcknowledgementEmail.php:185
+#: src/Email/AcknowledgementEmail.php:198
 msgid "Keep this message: it is your confirmation that the declaration reached us, and the date above is the date it takes effect from."
 msgstr ""
 
@@ -799,7 +985,7 @@ msgid "The customer cancelled this withdrawal request before you decided on it. 
 msgstr ""
 
 #: src/Email/NewRequestEmail.php:25
-#: src/Email/NewRequestEmail.php:110
+#: src/Email/NewRequestEmail.php:115
 msgid "New withdrawal request"
 msgstr ""
 
@@ -807,17 +993,17 @@ msgstr ""
 msgid "Sent to the shop when a customer declares a withdrawal. The admin log under WooCommerce, Withdrawal Requests lists every request whether or not this message is switched on."
 msgstr ""
 
-#: src/Email/NewRequestEmail.php:80
+#: src/Email/NewRequestEmail.php:85
 msgid "Recipient(s)"
 msgstr ""
 
 #. translators: %s: the address this message goes to when the field is left empty
-#: src/Email/NewRequestEmail.php:83
+#: src/Email/NewRequestEmail.php:88
 #, php-format
 msgid "Comma-separated. Leave blank to use %s, which is the notification address set under WooCommerce, Withdrawal."
 msgstr ""
 
-#: src/Email/NewRequestEmail.php:105
+#: src/Email/NewRequestEmail.php:110
 msgid "[{site_title}] New withdrawal request #{request_id} for order #{order_number}"
 msgstr ""
 
@@ -903,14 +1089,9 @@ msgstr ""
 #: src/Service/WithdrawalService.php:156
 #: src/Service/WithdrawalService.php:211
 #: src/Service/WithdrawalService.php:317
-#: src/Service/WithdrawalService.php:439
-#: src/Service/WithdrawalService.php:536
+#: src/Service/WithdrawalService.php:542
+#: src/Service/WithdrawalService.php:639
 msgid "Security check failed. Please try again."
-msgstr ""
-
-#: src/Frontend/RequestStatus.php:269
-#: src/Service/AcknowledgementPdf.php:79
-msgid "Received"
 msgstr ""
 
 #: src/Frontend/RequestStatus.php:272
@@ -922,19 +1103,24 @@ msgid "Under review"
 msgstr ""
 
 #: src/Frontend/RequestStatus.php:279
-#: src/Frontend/RequestStatus.php:281
+#: src/Frontend/RequestStatus.php:282
+#: src/Service/RequestRepository.php:62
 msgid "Accepted"
 msgstr ""
 
 #: src/Frontend/RequestStatus.php:280
+msgid "Partially accepted"
+msgstr ""
+
+#: src/Frontend/RequestStatus.php:281
 msgid "Rejected"
 msgstr ""
 
-#: src/Frontend/RequestStatus.php:282
+#: src/Frontend/RequestStatus.php:283
 msgid "Accepted or rejected"
 msgstr ""
 
-#: src/Frontend/RequestStatus.php:287
+#: src/Frontend/RequestStatus.php:288
 msgid "Processed"
 msgstr ""
 
@@ -985,6 +1171,26 @@ msgstr ""
 msgid "New withdrawal request (to you)"
 msgstr ""
 
+#: src/Service/OrderStatus.php:46
+#: src/Service/OrderStatus.php:78
+msgctxt "Order status"
+msgid "Withdrawal"
+msgstr ""
+
+#. translators: %s: number of orders
+#: src/Service/OrderStatus.php:52
+#, php-format
+msgid "Withdrawal <span class=\"count\">(%s)</span>"
+msgid_plural "Withdrawal <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: withdrawal request id, 2: request status
+#: src/Service/OrderStatus.php:101
+#, php-format
+msgid "Withdrawal declaration #%1$d is %2$s."
+msgstr ""
+
 #: src/Service/ProductExclusion.php:57
 msgid "The right of withdrawal applies"
 msgstr ""
@@ -1022,29 +1228,64 @@ msgstr ""
 msgid "Applies to every product in this category that has no setting of its own."
 msgstr ""
 
-#: src/Service/RequestRepository.php:28
+#: src/Service/RequestRepository.php:34
 msgctxt "withdrawal request status"
 msgid "Pending"
 msgstr ""
 
-#: src/Service/RequestRepository.php:29
+#: src/Service/RequestRepository.php:35
 msgctxt "withdrawal request status"
 msgid "Accepted"
 msgstr ""
 
-#: src/Service/RequestRepository.php:30
+#: src/Service/RequestRepository.php:36
+msgctxt "withdrawal request status"
+msgid "Partially accepted"
+msgstr ""
+
+#: src/Service/RequestRepository.php:37
 msgctxt "withdrawal request status"
 msgid "Rejected"
 msgstr ""
 
-#: src/Service/RequestRepository.php:31
+#: src/Service/RequestRepository.php:38
 msgctxt "withdrawal request status"
 msgid "Processed"
 msgstr ""
 
-#: src/Service/RequestRepository.php:32
+#: src/Service/RequestRepository.php:39
 msgctxt "withdrawal request status"
 msgid "Cancelled"
+msgstr ""
+
+#: src/Service/RequestRepository.php:49
+msgid "By phone"
+msgstr ""
+
+#: src/Service/RequestRepository.php:50
+msgid "By post"
+msgstr ""
+
+#: src/Service/RequestRepository.php:51
+msgid "By email"
+msgstr ""
+
+#: src/Service/RequestRepository.php:52
+msgid "In person"
+msgstr ""
+
+#: src/Service/RequestRepository.php:55
+msgid "Online form"
+msgstr ""
+
+#. translators: %s: the shop's reason for not accepting this item
+#: src/Service/RequestRepository.php:64
+#, php-format
+msgid "Not accepted: %s"
+msgstr ""
+
+#: src/Service/RequestRepository.php:65
+msgid "Not decided yet"
 msgstr ""
 
 #: src/Service/ReturnPolicy.php:157
@@ -1182,7 +1423,7 @@ msgid "This order is no longer eligible for withdrawal."
 msgstr ""
 
 #: src/Service/WithdrawalService.php:340
-#: src/Service/WithdrawalService.php:477
+#: src/Service/WithdrawalService.php:580
 msgid "Please tick the declaration to confirm you are withdrawing from the contract."
 msgstr ""
 
@@ -1194,17 +1435,38 @@ msgid ""
 "%2$s"
 msgstr ""
 
-#: src/Service/WithdrawalService.php:453
+#. translators: 1: how the declaration arrived (e.g. "By phone"), 2: date and time received, 3: item list, 4: order number, 5: consumer name, 6: consumer email
+#: src/Service/WithdrawalService.php:456
+#, php-format
+msgid ""
+"Withdrawal declaration received by the shop. Channel: %1$s. Received on: %2$s.\n"
+"The consumer withdraws from the contract of sale of the following goods:\n"
+"%3$s\n"
+"\n"
+"Order #%4$s.\n"
+"Name of consumer: %5$s\n"
+"Contact: %6$s"
+msgstr ""
+
+#. translators: 1: request id, 2: channel, 3: date and time received, 4: shop user name, 5: item list
+#: src/Service/WithdrawalService.php:475
+#, php-format
+msgid ""
+"Withdrawal declaration #%1$d recorded by the shop (%2$s, received %3$s, entered by %4$s).\n"
+"%5$s"
+msgstr ""
+
+#: src/Service/WithdrawalService.php:556
 msgid "Please fill in your name, the order number and the goods you are withdrawing from."
 msgstr ""
 
-#: src/Service/WithdrawalService.php:455
-#: src/Service/WithdrawalService.php:546
+#: src/Service/WithdrawalService.php:558
+#: src/Service/WithdrawalService.php:649
 msgid "Enter a valid email address."
 msgstr ""
 
 #. translators: 1: goods as the consumer described them, 2: order number as typed, 3: consumer name, 4: consumer email
-#: src/Service/WithdrawalService.php:465
+#: src/Service/WithdrawalService.php:568
 #, php-format
 msgid ""
 "I hereby give notice that I withdraw from my contract of sale of the following goods:\n"
@@ -1215,44 +1477,44 @@ msgid ""
 "Contact: %4$s"
 msgstr ""
 
-#: src/Service/WithdrawalService.php:482
-#: src/Service/WithdrawalService.php:658
+#: src/Service/WithdrawalService.php:585
+#: src/Service/WithdrawalService.php:761
 msgid "Too many attempts. Please try again in an hour."
 msgstr ""
 
-#: src/Service/WithdrawalService.php:600
+#: src/Service/WithdrawalService.php:703
 msgid "This link has expired or has already been used. Request a new one."
 msgstr ""
 
-#: src/Service/WithdrawalService.php:680
+#: src/Service/WithdrawalService.php:783
 msgid "We could not find an order with that number and email."
 msgstr ""
 
-#: src/Service/WithdrawalService.php:996
+#: src/Service/WithdrawalService.php:1104
 msgid "This order is not in a status that can be withdrawn."
 msgstr ""
 
-#: src/Service/WithdrawalService.php:1005
+#: src/Service/WithdrawalService.php:1113
 msgid "The withdrawal period for this order has ended."
 msgstr ""
 
-#: src/Service/WithdrawalService.php:1010
+#: src/Service/WithdrawalService.php:1118
 msgid "A withdrawal request for this order is already being processed."
 msgstr ""
 
-#: src/Service/WithdrawalService.php:1046
+#: src/Service/WithdrawalService.php:1154
 msgid "Every item in this order is already covered by a withdrawal request."
 msgstr ""
 
-#: src/Service/WithdrawalService.php:1047
+#: src/Service/WithdrawalService.php:1155
 msgid "This order has no items that can be withdrawn from."
 msgstr ""
 
-#: src/Service/WithdrawalService.php:1049
+#: src/Service/WithdrawalService.php:1157
 msgid "This order is for digital content you asked us to supply immediately, and supply has begun, so the right of withdrawal no longer applies to it."
 msgstr ""
 
-#: src/Service/WithdrawalService.php:1051
+#: src/Service/WithdrawalService.php:1159
 msgid "The right of withdrawal does not apply to the items in this order."
 msgstr ""
 
@@ -1285,7 +1547,7 @@ msgid "Your withdrawal request #%1$d for order #%2$s has been recorded. We have 
 msgstr ""
 
 #: templates/confirmation.php:39
-#: templates/withdraw-request-status.php:84
+#: templates/withdraw-request-status.php:91
 msgid "Download PDF"
 msgstr ""
 
@@ -1337,33 +1599,33 @@ msgid "Items withdrawn from"
 msgstr ""
 
 #. translators: 1: number of days, 2: the last date the goods may be sent back
-#: templates/emails/plain/withdraw-accepted.php:77
-#: templates/emails/withdraw-accepted.php:95
+#: templates/emails/plain/withdraw-accepted.php:78
+#: templates/emails/withdraw-accepted.php:98
 #, php-format
 msgid "Please send the goods back without undue delay and in any case within %1$d days of the day you told us you were withdrawing, that is by %2$s."
 msgstr ""
 
 #. translators: %d: number of days
-#: templates/emails/plain/withdraw-accepted.php:84
-#: templates/emails/withdraw-accepted.php:104
+#: templates/emails/plain/withdraw-accepted.php:85
+#: templates/emails/withdraw-accepted.php:107
 #, php-format
 msgid "Please send the goods back without undue delay and in any case within %d days of the day you told us you were withdrawing."
 msgstr ""
 
-#: templates/emails/plain/withdraw-accepted.php:90
-#: templates/emails/withdraw-accepted.php:112
+#: templates/emails/plain/withdraw-accepted.php:91
+#: templates/emails/withdraw-accepted.php:115
 msgid "Send them to:"
 msgstr ""
 
-#: templates/emails/plain/withdraw-accepted.php:98
-#: templates/emails/withdraw-accepted.php:121
+#: templates/emails/plain/withdraw-accepted.php:99
+#: templates/emails/withdraw-accepted.php:124
 msgid "We will refund you using the same means of payment you used, unless we have expressly agreed otherwise."
 msgstr ""
 
-#: templates/emails/plain/withdraw-accepted.php:101
-#: templates/emails/plain/withdraw-status.php:41
-#: templates/emails/withdraw-accepted.php:124
-#: templates/emails/withdraw-status.php:52
+#: templates/emails/plain/withdraw-accepted.php:102
+#: templates/emails/plain/withdraw-status.php:49
+#: templates/emails/withdraw-accepted.php:127
+#: templates/emails/withdraw-status.php:61
 msgid "View withdrawal request"
 msgstr ""
 
@@ -1448,8 +1710,8 @@ msgid "You have 14 days from today to refund the customer, including the standar
 msgstr ""
 
 #. translators: 1: withdrawal request id, 2: order number
-#: templates/emails/plain/withdraw-status.php:35
-#: templates/emails/withdraw-status.php:44
+#: templates/emails/plain/withdraw-status.php:43
+#: templates/emails/withdraw-status.php:53
 #, php-format
 msgid "This concerns withdrawal request #%1$d for order #%2$s."
 msgstr ""
@@ -1468,13 +1730,11 @@ msgstr ""
 msgid "Withdraw from order #%s"
 msgstr ""
 
-#. translators: %s: date
 #: templates/form-items.php:41
 #, php-format
 msgid "The withdrawal period ended on %s. You can still send the declaration; the shop will review it."
 msgstr ""
 
-#. translators: %s: date
 #: templates/form-items.php:43
 #, php-format
 msgid "Withdrawal is possible until %s."
@@ -1532,11 +1792,6 @@ msgstr ""
 #: templates/form-lookup.php:57
 #: templates/link-sent.php:55
 msgid "Send the declaration without a matching order"
-msgstr ""
-
-#: templates/form-lookup.php:66
-#: templates/form-unmatched.php:74
-msgid "Order number"
 msgstr ""
 
 #: templates/form-lookup.php:70
@@ -1637,25 +1892,29 @@ msgid "Open a request to see where it stands, download the PDF, or cancel it whi
 msgstr ""
 
 #. translators: 1: order number, 2: status
-#: templates/withdraw-request-status.php:50
+#: templates/withdraw-request-status.php:52
 #, php-format
 msgid "Order #%1$s. Status: %2$s."
 msgstr ""
 
-#: templates/withdraw-request-status.php:69
+#: templates/withdraw-request-status.php:71
 msgid "What you declared"
 msgstr ""
 
-#: templates/withdraw-request-status.php:94
+#: templates/withdraw-request-status.php:101
 msgid "Cancel this withdrawal request? The shop is told that you no longer want to withdraw from these items. While the withdrawal period runs you can declare a new withdrawal on this page."
 msgstr ""
 
-#: templates/withdraw-request-status.php:97
+#: templates/withdraw-request-status.php:104
 msgid "Yes, cancel my withdrawal"
 msgstr ""
 
-#: templates/withdraw-request-status.php:101
+#: templates/withdraw-request-status.php:108
 msgid "Cancel this withdrawal"
+msgstr ""
+
+#: uninstall.php:33
+msgid "Withdraw was uninstalled, so the Withdrawal order status no longer exists. Status set back to Completed."
 msgstr ""
 
 #: blocks/button/block.json

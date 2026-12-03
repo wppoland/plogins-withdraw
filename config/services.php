@@ -17,6 +17,7 @@ use Withdraw\Service\AccessLink;
 use Withdraw\Service\AcknowledgementPdf;
 use Withdraw\Service\DigitalConsentService;
 use Withdraw\Service\EmailService;
+use Withdraw\Service\OrderStatus;
 use Withdraw\Service\ProductExclusion;
 use Withdraw\Service\RequestRepository;
 use Withdraw\Service\WithdrawalService;
@@ -56,6 +57,7 @@ return static function (Container $c): void {
         $c->get(RequestStatus::class),
     ));
     $c->singleton(WithdrawLink::class, static fn (): WithdrawLink => new WithdrawLink());
+    $c->singleton(OrderStatus::class, static fn (Container $c): OrderStatus => new OrderStatus($c->get(RequestRepository::class)));
     $c->singleton(\Withdraw\Service\WithdrawPrivacyService::class, static fn (Container $c): \Withdraw\Service\WithdrawPrivacyService => new \Withdraw\Service\WithdrawPrivacyService(
         $c->get(RequestRepository::class),
     ));
@@ -64,6 +66,7 @@ return static function (Container $c): void {
         $c->singleton(Settings::class, static fn (): Settings => new Settings());
         $c->singleton(RequestsAdmin::class, static fn (Container $c): RequestsAdmin => new RequestsAdmin(
             $c->get(RequestRepository::class),
+            $c->get(WithdrawalService::class),
         ));
         $c->singleton(OrderColumn::class, static fn (Container $c): OrderColumn => new OrderColumn(
             $c->get(RequestRepository::class),

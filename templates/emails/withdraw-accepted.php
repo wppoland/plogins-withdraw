@@ -18,7 +18,7 @@
  * @var string         $admin_note
  * @var string         $declaration
  * @var int            $submitted_at
- * @var array<int, array{name:string, qty:int}> $items
+ * @var array<int, array{name:string, qty:int, outcome?:string}> $items
  * @var int            $return_deadline
  * @var int            $return_days
  * @var string         $return_address
@@ -79,6 +79,9 @@ do_action('woocommerce_email_header', $email_heading, $email); // phpcs:ignore W
             <tr>
                 <td><?php echo esc_html($withdraw_item['name']); ?></td>
                 <td width="15%">&times;<?php echo esc_html((string) $withdraw_item['qty']); ?></td>
+                <?php if (($withdraw_item['outcome'] ?? '') !== '') : ?>
+                    <td><?php echo esc_html($withdraw_item['outcome']); ?></td>
+                <?php endif; ?>
             </tr>
         <?php endforeach; ?>
         </tbody>

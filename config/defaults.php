@@ -75,4 +75,9 @@ return [
     // shop that types its own still wins.
     'intro_text'        => '',
     'model_form_text'   => '',
+    // Move the order to the "Withdrawal" order status: '' never (the status is
+    // not even registered), 'accepted' on a full acceptance, 'processed' once
+    // the request is marked processed. Off: an update must not start moving
+    // orders on a live shop.
+    'order_status'      => '',
 ];

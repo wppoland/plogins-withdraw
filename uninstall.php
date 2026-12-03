@@ -22,6 +22,18 @@ function withdraw_uninstall_site(): void
     delete_option('withdraw_schema_rev');
     delete_option('withdraw_texts_swept');
     delete_option('withdraw_setup_page');
+    delete_option('withdraw_order_status_used');
+
+    // Nothing registers "Withdrawal" once the plugin is gone, and an order in
+    // a status nobody registered drops out of WooCommerce - Orders. Hand those
+    // orders back to Completed, with a note saying why.
+    if (function_exists('wc_get_orders')) {
+        foreach (wc_get_orders(['status' => 'wc-withdrawal', 'limit' => -1]) as $withdraw_order) {
+            if ($withdraw_order instanceof WC_Order) {
+                $withdraw_order->update_status('completed', __('Withdraw was uninstalled, so the Withdrawal order status no longer exists. Status set back to Completed.', 'plogins-withdraw'));
+            }
+        }
+    }
 
     // WooCommerce stores each email's settings screen under its own option.
     foreach (['acknowledgement', 'new_request', 'accepted', 'rejected', 'processed', 'under_review', 'access_link', 'cancelled'] as $withdraw_email_id) {

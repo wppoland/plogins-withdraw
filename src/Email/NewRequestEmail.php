@@ -64,6 +64,11 @@ final class NewRequestEmail extends AbstractWithdrawEmail
             return;
         }
 
+        // The shop typed this one in itself; telling it again is noise.
+        if ((string) ($this->request->channel ?? '') !== '') {
+            return;
+        }
+
         // prepare() points the message at the customer, which is right for every
         // other email here and wrong for this one.
         $this->recipient = $this->get_option('recipient', self::defaultRecipient());
