@@ -94,6 +94,16 @@ wd_ok(wc_get_order($order->get_id())->get_status() === OrderStatus::SLUG, 'accep
 wd_ok(OrderStatus::registered(), 'the status stays registered once used');
 $stored = (string) $wpdb->get_var($wpdb->prepare('SELECT status FROM ' . $wpdb->prefix . 'wc_orders WHERE id = %d', $order->get_id())); // phpcs:ignore
 wd_ok($stored === '' || $stored === 'wc-' . OrderStatus::SLUG, 'raw stored status is not truncated (' . $stored . ')');
+$order = wc_get_order($order->get_id());
+$order->update_status('completed');
+$order->save();
+wd_settings(['period_days' => 14, 'order_status' => 'processed']);
+$repo->resolveItems($id, [0 => ['resolution' => 'rejected', 'note' => 'Opened']]);
+$rows[] = $mixed = $repo->create($order->get_id(), 'gap@example.com', [$line('Lines A', 1), $line('Lines B', 1)], '', 'r9');
+$repo->resolveItems($mixed, [0 => ['resolution' => 'accepted', 'note' => ''], 1 => ['resolution' => 'rejected', 'note' => 'Worn']]);
+$repo->updateStatus($mixed, 'processed');
+$status->onStatusChanged($mixed, 'processed');
+wd_ok(wc_get_order($order->get_id())->get_status() === 'completed', 'partial then processed does not move the order');
 
 foreach ($rows as $r) {
     $wpdb->delete(Migrator::table(), ['id' => $r]); // phpcs:ignore

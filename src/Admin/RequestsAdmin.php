@@ -862,7 +862,7 @@ final class RequestsAdmin implements HasHooks
         <div class="wrap">
             <h1 class="wp-heading-inline"><?php echo esc_html__('Add declaration', 'plogins-withdraw'); ?></h1>
             <a href="<?php echo esc_url(add_query_arg(['page' => self::PAGE], admin_url('admin.php'))); ?>" class="page-title-action"><?php echo esc_html__('Back to the log', 'plogins-withdraw'); ?></a>
-            <p><?php echo esc_html__('Record a withdrawal declaration that reached you outside the online form. It is logged like any other request, written to the order notes, and every deadline counts from the date you received it.', 'plogins-withdraw'); ?></p>
+            <p><?php echo esc_html__('Record a withdrawal declaration that reached you outside the online form. It is logged like any other request and written to the order notes. Your refund deadline counts from the date you received it (Directive 2011/83/EU, Article 13(1)).', 'plogins-withdraw'); ?></p>
             <?php if (isset($messages[$error])) : ?>
                 <div class="notice notice-error"><p><?php echo esc_html($messages[$error]); ?></p></div>
             <?php endif; ?>
@@ -933,7 +933,7 @@ final class RequestsAdmin implements HasHooks
                         <th scope="row"><label for="withdraw-add-date"><?php echo esc_html__('Date and time received', 'plogins-withdraw'); ?></label></th>
                         <td>
                             <input type="datetime-local" id="withdraw-add-date" name="received_at" required value="<?php echo esc_attr(current_time('Y-m-d\TH:i')); ?>" max="<?php echo esc_attr(current_time('Y-m-d\TH:i')); ?>">
-                            <p class="description"><?php echo esc_html__('When the declaration reached you, for a letter the day it arrived. The refund and return deadlines count from this moment.', 'plogins-withdraw'); ?></p>
+                            <p class="description"><?php echo esc_html__('When the declaration reached you, for a letter the day it arrived. Your refund deadline counts from this moment (Article 13(1)). A declaration sent before the withdrawal period ended is in time (Article 11(2)), so if it is flagged as late, check when it was sent.', 'plogins-withdraw'); ?></p>
                         </td>
                     </tr>
                     <tr>

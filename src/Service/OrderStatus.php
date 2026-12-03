@@ -93,6 +93,13 @@ final class OrderStatus implements HasHooks
             return;
         }
 
+        // A processed request that was only partly accepted leaves the
+        // customer some of the goods, so the order stays where it is.
+        $items = json_decode((string) $request->items, true);
+        if (is_array($items) && RequestRepository::outcome($items) === 'partial') {
+            return;
+        }
+
         update_option(self::USED, '1', false);
         $order->update_status(
             self::SLUG,

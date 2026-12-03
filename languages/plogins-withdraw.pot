@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T06:56:11+00:00\n"
+"POT-Creation-Date: 2026-12-03T07:07:23+00:00\n"
 "Project-Id-Version: Withdraw - Right of Withdrawal Button for WooCommerce 1.14.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/withdraw\n"
 "X-Domain: plogins-withdraw\n"
@@ -400,7 +400,7 @@ msgid "Enter a quantity for at least one item that is still open."
 msgstr ""
 
 #: src/Admin/RequestsAdmin.php:865
-msgid "Record a withdrawal declaration that reached you outside the online form. It is logged like any other request, written to the order notes, and every deadline counts from the date you received it."
+msgid "Record a withdrawal declaration that reached you outside the online form. It is logged like any other request and written to the order notes. Your refund deadline counts from the date you received it (Directive 2011/83/EU, Article 13(1))."
 msgstr ""
 
 #: src/Admin/RequestsAdmin.php:875
@@ -432,7 +432,7 @@ msgid "Date and time received"
 msgstr ""
 
 #: src/Admin/RequestsAdmin.php:936
-msgid "When the declaration reached you, for a letter the day it arrived. The refund and return deadlines count from this moment."
+msgid "When the declaration reached you, for a letter the day it arrived. Your refund deadline counts from this moment (Article 13(1)). A declaration sent before the withdrawal period ended is in time (Article 11(2)), so if it is flagged as late, check when it was sent."
 msgstr ""
 
 #: src/Admin/RequestsAdmin.php:940
@@ -645,7 +645,7 @@ msgid "When a declaration is marked processed"
 msgstr ""
 
 #: src/Admin/Settings.php:326
-msgid "Adds a \"Withdrawal\" order status and moves the order to it, with an order note, at the step you choose. A partly accepted declaration never moves the order, because the customer keeps some of the goods. Analytics are left alone: the refund you make in the order screen is what changes the figures. Once an order has used the status it stays available even if you switch this off, so such orders do not drop out of the order list."
+msgid "Adds a \"Withdrawal\" order status and moves the order to it, with an order note, at the step you choose. A partly accepted declaration never moves the order, also not when it is later marked processed, because the customer keeps some of the goods. Analytics are left alone: the refund you make in the order screen is what changes the figures. WooCommerce only allows downloads on a completed order, so in Withdrawal the downloadable items of that whole order stop downloading. Once an order has used the status it stays available even if you switch this off, so such orders do not drop out of the order list."
 msgstr ""
 
 #: src/Admin/Settings.php:332
@@ -1186,7 +1186,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: withdrawal request id, 2: request status
-#: src/Service/OrderStatus.php:101
+#: src/Service/OrderStatus.php:108
 #, php-format
 msgid "Withdrawal declaration #%1$d is %2$s."
 msgstr ""
@@ -1552,8 +1552,8 @@ msgid "Download PDF"
 msgstr ""
 
 #: templates/confirmation.php:42
-#: templates/emails/plain/withdraw-acknowledgement.php:58
-#: templates/emails/withdraw-acknowledgement.php:69
+#: templates/emails/plain/withdraw-acknowledgement.php:62
+#: templates/emails/withdraw-acknowledgement.php:73
 msgid "Follow or cancel this withdrawal"
 msgstr ""
 
@@ -1591,9 +1591,9 @@ msgid "Declared on %s."
 msgstr ""
 
 #: templates/emails/plain/withdraw-accepted.php:66
-#: templates/emails/plain/withdraw-acknowledgement.php:75
+#: templates/emails/plain/withdraw-acknowledgement.php:79
 #: templates/emails/plain/withdraw-new-request.php:67
-#: templates/emails/withdraw-acknowledgement.php:92
+#: templates/emails/withdraw-acknowledgement.php:96
 #: templates/emails/withdraw-new-request.php:72
 msgid "Items withdrawn from"
 msgstr ""
@@ -1646,38 +1646,43 @@ msgstr ""
 msgid "We received your withdrawal declaration for order #%s."
 msgstr ""
 
-#. translators: %s: submission date and time
-#: templates/emails/plain/withdraw-acknowledgement.php:52
-#: templates/emails/withdraw-acknowledgement.php:61
+#: templates/emails/plain/withdraw-acknowledgement.php:54
+#: templates/emails/withdraw-acknowledgement.php:63
+#, php-format
+msgid "Received by us on %s."
+msgstr ""
+
+#: templates/emails/plain/withdraw-acknowledgement.php:56
+#: templates/emails/withdraw-acknowledgement.php:65
 #, php-format
 msgid "Submitted on %s."
 msgstr ""
 
 #. translators: %s: SHA-256 verification hash
-#: templates/emails/plain/withdraw-acknowledgement.php:64
-#: templates/emails/withdraw-acknowledgement.php:78
+#: templates/emails/plain/withdraw-acknowledgement.php:68
+#: templates/emails/withdraw-acknowledgement.php:82
 #, php-format
 msgid "Receipt verification code: %s"
 msgstr ""
 
-#: templates/emails/plain/withdraw-acknowledgement.php:70
+#: templates/emails/plain/withdraw-acknowledgement.php:74
 #: templates/emails/withdraw-accepted.php:55
-#: templates/emails/withdraw-acknowledgement.php:87
+#: templates/emails/withdraw-acknowledgement.php:91
 msgid "Your declaration"
 msgstr ""
 
 #. translators: %s: the reason the customer gave, or a placeholder when none was given
-#: templates/emails/plain/withdraw-acknowledgement.php:85
+#: templates/emails/plain/withdraw-acknowledgement.php:89
 #: templates/emails/plain/withdraw-new-request.php:81
-#: templates/emails/withdraw-acknowledgement.php:110
+#: templates/emails/withdraw-acknowledgement.php:114
 #: templates/emails/withdraw-new-request.php:95
 #, php-format
 msgid "Reason given: %s"
 msgstr ""
 
-#: templates/emails/plain/withdraw-acknowledgement.php:86
+#: templates/emails/plain/withdraw-acknowledgement.php:90
 #: templates/emails/plain/withdraw-new-request.php:82
-#: templates/emails/withdraw-acknowledgement.php:111
+#: templates/emails/withdraw-acknowledgement.php:115
 #: templates/emails/withdraw-new-request.php:96
 msgid "(none given)"
 msgstr ""
@@ -1913,7 +1918,7 @@ msgstr ""
 msgid "Cancel this withdrawal"
 msgstr ""
 
-#: uninstall.php:33
+#: uninstall.php:41
 msgid "Withdraw was uninstalled, so the Withdrawal order status no longer exists. Status set back to Completed."
 msgstr ""
 

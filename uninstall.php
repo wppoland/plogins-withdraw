@@ -28,6 +28,14 @@ function withdraw_uninstall_site(): void
     // a status nobody registered drops out of WooCommerce - Orders. Hand those
     // orders back to Completed, with a note saying why.
     if (function_exists('wc_get_orders')) {
+        // The customer already had the "order complete" email once; a status
+        // tidy-up on uninstall must not send it again.
+        add_filter('woocommerce_email_enabled_customer_completed_order', '__return_false');
+        // Registered for this run only, so WooCommerce reads the move as
+        // Withdrawal to Completed and not as a pending order being paid,
+        // which would mail the shop a "New order".
+        register_post_status('wc-withdrawal', ['label' => 'Withdrawal', 'public' => false]);
+        add_filter('wc_order_statuses', static fn (array $statuses): array => $statuses + ['wc-withdrawal' => 'Withdrawal']);
         foreach (wc_get_orders(['status' => 'wc-withdrawal', 'limit' => -1]) as $withdraw_order) {
             if ($withdraw_order instanceof WC_Order) {
                 $withdraw_order->update_status('completed', __('Withdraw was uninstalled, so the Withdrawal order status no longer exists. Status set back to Completed.', 'plogins-withdraw'));

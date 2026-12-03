@@ -57,8 +57,12 @@ do_action('woocommerce_email_header', $email_heading, $email); // phpcs:ignore W
     <p>
         <?php
         echo esc_html(sprintf(
-            /* translators: %s: submission date and time */
-            __('Submitted on %s.', 'plogins-withdraw'),
+            // A declaration the shop recorded was received, not submitted online.
+            '' !== (string) ($request->channel ?? '')
+                /* translators: %s: date and time the shop received the declaration */
+                ? __('Received by us on %s.', 'plogins-withdraw')
+                /* translators: %s: submission date and time */
+                : __('Submitted on %s.', 'plogins-withdraw'),
             $withdraw_submitted,
         ));
         ?>
