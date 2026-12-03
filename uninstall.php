@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Plogins Withdraw uninstall: drop the requests table and delete options.
+ * Withdraw uninstall: drop the requests table and delete options.
  *
  * @package Withdraw
  */

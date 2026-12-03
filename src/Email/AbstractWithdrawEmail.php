@@ -11,7 +11,7 @@ use Withdraw\Service\RequestRepository;
 defined('ABSPATH') || exit;
 
 /**
- * Shared plumbing for every Plogins Withdraw email: load the request row, render
+ * Shared plumbing for every Withdraw email: load the request row, render
  * the template pair, send.
  *
  * It exists to stop seven classes carrying seven copies of the same

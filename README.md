@@ -1,4 +1,4 @@
-# Plogins Withdraw
+# Withdraw
 
 - **Plugin page:** https://plogins.com/plogins-withdraw/
 - **Documentation:** https://plogins.com/plogins-withdraw/docs/

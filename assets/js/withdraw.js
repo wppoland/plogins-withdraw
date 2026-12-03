@@ -1,5 +1,5 @@
 /**
- * Plogins Withdraw - progressive enhancement only. The form works without JS
+ * Withdraw - progressive enhancement only. The form works without JS
  * (server validates); this just blocks submitting the items step with nothing
  * selected, for a friendlier message.
  */

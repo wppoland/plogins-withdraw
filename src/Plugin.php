@@ -56,7 +56,7 @@ final class Plugin
         }
 
         /**
-         * Fires after Plogins Withdraw has fully booted. PRO add-ons hook here.
+         * Fires after Withdraw has fully booted. PRO add-ons hook here.
          *
          * @param Plugin $plugin The booted plugin instance.
          */
