@@ -36,9 +36,17 @@ function withdraw_uninstall_site(): void
         // which would mail the shop a "New order".
         register_post_status('wc-withdrawal', ['label' => 'Withdrawal', 'public' => false]);
         add_filter('wc_order_statuses', static fn (array $statuses): array => $statuses + ['wc-withdrawal' => 'Withdrawal']);
-        foreach (wc_get_orders(['status' => 'wc-withdrawal', 'limit' => -1]) as $withdraw_order) {
-            if ($withdraw_order instanceof WC_Order) {
-                $withdraw_order->update_status('completed', __('Withdraw was uninstalled, so the Withdrawal order status no longer exists. Status set back to Completed.', 'plogins-withdraw'));
+        // Batches of 100: each moved order leaves the status, so the first page is
+        // always the next batch. The pass cap stops a loop if an update fails.
+        for ($withdraw_pass = 0; $withdraw_pass < 1000; $withdraw_pass++) {
+            $withdraw_batch = wc_get_orders(['status' => 'wc-withdrawal', 'limit' => 100]);
+            if ($withdraw_batch === []) {
+                break;
+            }
+            foreach ($withdraw_batch as $withdraw_order) {
+                if ($withdraw_order instanceof WC_Order) {
+                    $withdraw_order->update_status('completed', __('Withdraw was uninstalled, so the Withdrawal order status no longer exists. Status set back to Completed.', 'plogins-withdraw'));
+                }
             }
         }
     }
