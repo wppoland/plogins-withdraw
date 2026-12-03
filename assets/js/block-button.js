@@ -1,5 +1,5 @@
 /**
- * Plogins Withdraw - editor side of the withdrawal link block.
+ * Withdraw - editor side of the withdrawal link block.
  *
  * existing-checked: assets/js/withdraw.js - that file is the storefront form enhancement and loads only on the form page, not in the block editor.
  *

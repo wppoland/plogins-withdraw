@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.14.0
+Stable tag: 1.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,7 +31,7 @@ It is a **request-and-log** plugin: it records the customer's withdrawal declara
 * **Declarations that match no order (optional)**: off by default. With it on, a customer whose order number or email does not match can still send the declaration with a description of the goods. It is logged as not matched, the shop is emailed, the customer gets a short acknowledgement (date, time and receipt code, none of the typed text), and you match it by hand.
 * **Admin log**: a WooCommerce > Withdrawal Requests screen lists every request with its items, customer and status (pending, accepted, partially accepted, rejected, processed, or cancelled by the customer), filterable by status, searchable by email or order number and paged, with a detail screen per request showing the stored declaration and the reason the customer gave. When a customer cancels a pending request by post or phone, the shop marks it cancelled there; no email goes out.
 * **A rejection has to say why**: the reason is required before a request can be rejected, is kept with the request, and is printed in the email the customer receives.
-* **Decide item by item**: on the request's detail screen, accept or reject each declared item, with a required reason for every item you reject. All accepted makes the request accepted, all rejected makes it rejected, a mix makes it partially accepted. The customer sees each item's decision and reason on the status page and in the status email, and a rejected item no longer counts as declared.
+* **Decide item by item**: on the request's detail screen, accept or reject each declared item, with a required reason for every item you reject. All accepted makes the request accepted, all rejected makes it rejected, a mix makes it partially accepted. The customer sees each item's decision and reason on the status page and in the status email, and a rejected item no longer counts as declared. Each save fires the `withdraw/items_resolved` action (request id, resulting status), so another plugin can follow the decisions; Redono Pro uses it to drop rejected items from the return request it opened.
 * **Declarations received by phone, post, email or in person**: record them from the order screen (a "Withdrawal declarations" box with an "Add declaration" button) or from the request log. Choose the items and quantities, the channel and the date and time you received it; your refund deadline counts from that date (Directive 2011/83/EU, Art. 13(1)). A declaration flagged as late was still in time if it was sent before the period ended (Art. 11(2)), so check when it was sent. It writes an order note, appears in the log like any other request, fires the same `withdraw/declared` action, and can send the customer the usual acknowledgement (a checkbox, on by default).
 * **Optional "Withdrawal" order status**: off by default. Turn it on and the order moves to a "Withdrawal" status, with an order note, when a declaration is accepted in full or when it is marked processed, whichever you choose. Works with HPOS and with posts storage. A partly accepted declaration never moves the order, also not when it is later marked processed. WooCommerce only allows downloads on completed orders, so downloads of an order in Withdrawal stop. WooCommerce Analytics are left as they are; the refund you make is what changes the figures.
 * **WooCommerce emails**: eight of them, each with its own entry under WooCommerce > Settings > Emails, using your store template, logo and footer. The declaration acknowledgement, the shop notification, one per request status, the guest access link, and the shop notice when a customer cancels. Any of them can be reworded, restyled or switched off on its own.
@@ -108,6 +108,10 @@ Yes. Orders are read through the WooCommerce order API, which is HPOS-compatible
 Withdraw is fully translatable and ships the `plogins-withdraw.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.15.0 =
+* New: the `withdraw/items_resolved` action fires each time the shop saves item decisions, also when the request status stays the same, with the request id and the status the decisions add up to. Redono Pro uses it so a return request opened from a declaration follows the decisions.
+* The developer README and code comments use the current name, Withdraw.
 
 = 1.14.0 =
 * New: per-item decisions. Accept or reject each declared item on the request's detail screen, with a required reason for each rejected item. A mix sets the new "Partially accepted" status. The status page, the acceptance email (which now also answers a partial acceptance, with its own subject) and the other status emails list each item's decision. Rejected items no longer count as declared. A whole-request decision still works and now applies to every item.

@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T07:07:23+00:00\n"
-"Project-Id-Version: Withdraw - Right of Withdrawal Button for WooCommerce 1.14.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/withdraw\n"
+"POT-Creation-Date: 2026-12-03T07:39:01+00:00\n"
+"Project-Id-Version: Withdraw - Right of Withdrawal Button for WooCommerce 1.15.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plogins-withdraw\n"
 "X-Domain: plogins-withdraw\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -54,7 +54,7 @@ msgstr ""
 
 #. translators: %d: withdrawal request id
 #: src/Admin/OrderColumn.php:140
-#: src/Admin/RequestsAdmin.php:648
+#: src/Admin/RequestsAdmin.php:659
 #: src/Service/AcknowledgementPdf.php:115
 #: templates/withdraw-request-status.php:38
 #, php-format
@@ -106,68 +106,68 @@ msgid "No withdrawal declarations on this order."
 msgstr ""
 
 #: src/Admin/RequestsAdmin.php:82
-#: src/Admin/RequestsAdmin.php:472
-#: src/Admin/RequestsAdmin.php:863
+#: src/Admin/RequestsAdmin.php:483
+#: src/Admin/RequestsAdmin.php:874
 msgid "Add declaration"
 msgstr ""
 
 #: src/Admin/RequestsAdmin.php:92
 #: src/Admin/RequestsAdmin.php:143
-#: src/Admin/RequestsAdmin.php:245
-#: src/Admin/RequestsAdmin.php:308
-#: src/Admin/RequestsAdmin.php:331
+#: src/Admin/RequestsAdmin.php:256
+#: src/Admin/RequestsAdmin.php:319
+#: src/Admin/RequestsAdmin.php:342
 msgid "Permission denied."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:177
-#: src/Admin/RequestsAdmin.php:178
-#: src/Admin/RequestsAdmin.php:471
+#: src/Admin/RequestsAdmin.php:188
+#: src/Admin/RequestsAdmin.php:189
+#: src/Admin/RequestsAdmin.php:482
 #: src/Admin/Settings.php:90
 msgid "Withdrawal Requests"
 msgstr ""
 
 #. translators: 1: request id, 2: new status
-#: src/Admin/RequestsAdmin.php:217
+#: src/Admin/RequestsAdmin.php:228
 #, php-format
 msgid "Withdrawal declaration #%1$d marked as %2$s."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:474
+#: src/Admin/RequestsAdmin.php:485
 msgid "Export CSV"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:478
-#: src/Admin/RequestsAdmin.php:667
+#: src/Admin/RequestsAdmin.php:489
+#: src/Admin/RequestsAdmin.php:678
 msgid "Status updated."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:483
+#: src/Admin/RequestsAdmin.php:494
 msgid "All"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:495
-#: src/Admin/RequestsAdmin.php:497
+#: src/Admin/RequestsAdmin.php:506
+#: src/Admin/RequestsAdmin.php:508
 msgid "Search requests"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:496
+#: src/Admin/RequestsAdmin.php:507
 msgid "Email or order number"
 msgstr ""
 
 #. translators: %s: number of withdrawal requests
-#: src/Admin/RequestsAdmin.php:507
+#: src/Admin/RequestsAdmin.php:518
 #, php-format
 msgid "%s request"
 msgid_plural "%s requests"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/RequestsAdmin.php:528
+#: src/Admin/RequestsAdmin.php:539
 msgid "ID"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:529
-#: src/Admin/RequestsAdmin.php:673
+#: src/Admin/RequestsAdmin.php:540
+#: src/Admin/RequestsAdmin.php:684
 #: src/Service/AcknowledgementPdf.php:80
 #: templates/emails/withdraw-accepted.php:63
 #: templates/emails/withdraw-new-request.php:49
@@ -176,33 +176,33 @@ msgstr ""
 msgid "Order"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:530
-#: src/Admin/RequestsAdmin.php:701
+#: src/Admin/RequestsAdmin.php:541
+#: src/Admin/RequestsAdmin.php:712
 #: templates/emails/withdraw-new-request.php:59
 msgid "Customer"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:531
-#: src/Admin/RequestsAdmin.php:738
+#: src/Admin/RequestsAdmin.php:542
+#: src/Admin/RequestsAdmin.php:749
 #: src/Service/AcknowledgementPdf.php:91
 #: templates/myaccount/withdraw-requests.php:44
 #: templates/myaccount/withdraw-requests.php:67
 msgid "Items"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:532
+#: src/Admin/RequestsAdmin.php:543
 #: src/Service/WithdrawPrivacyService.php:79
 #: templates/myaccount/withdraw-requests.php:42
 #: templates/myaccount/withdraw-requests.php:57
 msgid "Date"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:533
-#: src/Admin/RequestsAdmin.php:724
+#: src/Admin/RequestsAdmin.php:544
+#: src/Admin/RequestsAdmin.php:735
 msgid "Refund due"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:534
+#: src/Admin/RequestsAdmin.php:545
 #: src/Service/AcknowledgementPdf.php:81
 #: src/Service/WithdrawPrivacyService.php:77
 #: templates/myaccount/withdraw-requests.php:45
@@ -210,74 +210,74 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:542
+#: src/Admin/RequestsAdmin.php:553
 msgid "No withdrawal requests match this filter."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:543
+#: src/Admin/RequestsAdmin.php:554
 msgid "No withdrawal requests yet."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:559
+#: src/Admin/RequestsAdmin.php:570
 msgid "Not matched"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:573
+#: src/Admin/RequestsAdmin.php:584
 #: src/Admin/Settings.php:222
 msgid "After the deadline"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:581
-#: src/Admin/RequestsAdmin.php:731
+#: src/Admin/RequestsAdmin.php:592
+#: src/Admin/RequestsAdmin.php:742
 msgid "Overdue"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:627
+#: src/Admin/RequestsAdmin.php:638
 msgid "Withdrawal request"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:628
+#: src/Admin/RequestsAdmin.php:639
 msgid "That request no longer exists."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:629
+#: src/Admin/RequestsAdmin.php:640
 msgid "Back to the request log"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:653
-#: src/Admin/RequestsAdmin.php:864
+#: src/Admin/RequestsAdmin.php:664
+#: src/Admin/RequestsAdmin.php:875
 msgid "Back to the log"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:657
+#: src/Admin/RequestsAdmin.php:668
 msgid "Say why before rejecting. The reason is printed in the email the customer receives, and it is what your own records will show if the decision is ever questioned."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:661
+#: src/Admin/RequestsAdmin.php:672
 msgid "Decide every item, and give a reason for each one you reject. Nothing was saved."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:665
+#: src/Admin/RequestsAdmin.php:676
 msgid "Declaration recorded."
 msgstr ""
 
 #. translators: %s: order number as the customer typed it
-#: src/Admin/RequestsAdmin.php:679
+#: src/Admin/RequestsAdmin.php:690
 #, php-format
 msgid "Not matched to an order. The customer gave: %s"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:690
+#: src/Admin/RequestsAdmin.php:701
 msgid "Deadline"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:691
+#: src/Admin/RequestsAdmin.php:702
 #: src/Service/WithdrawalService.php:394
 #: src/Service/WithdrawalService.php:481
 msgid "Submitted after the withdrawal deadline. Check the delivery date before you decide."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:696
+#: src/Admin/RequestsAdmin.php:707
 #: src/Service/WithdrawPrivacyService.php:75
 #: templates/emails/withdraw-new-request.php:54
 #: templates/form-items.php:63
@@ -285,193 +285,193 @@ msgstr ""
 msgid "Name on the contract"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:705
-#: src/Admin/RequestsAdmin.php:923
+#: src/Admin/RequestsAdmin.php:716
+#: src/Admin/RequestsAdmin.php:934
 #: src/Frontend/RequestStatus.php:269
 #: src/Service/AcknowledgementPdf.php:79
 msgid "Received"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:709
+#: src/Admin/RequestsAdmin.php:720
 #: templates/emails/withdraw-accepted.php:68
 #: templates/emails/withdraw-new-request.php:64
 msgid "Declared on"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:713
+#: src/Admin/RequestsAdmin.php:724
 msgid "Receipt hash"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:716
+#: src/Admin/RequestsAdmin.php:727
 msgid "SHA-256 digest of the declaration record for verification (Article 11a(4))."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:720
+#: src/Admin/RequestsAdmin.php:731
 msgid "Last updated"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:727
+#: src/Admin/RequestsAdmin.php:738
 msgid "Nothing outstanding."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:733
+#: src/Admin/RequestsAdmin.php:744
 msgid "Article 13(1): 14 days from the day the customer told you, and the refund includes the standard delivery cost they paid."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:742
-#: src/Admin/RequestsAdmin.php:948
+#: src/Admin/RequestsAdmin.php:753
+#: src/Admin/RequestsAdmin.php:959
 msgid "Reason given"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:748
+#: src/Admin/RequestsAdmin.php:759
 msgid "None given. A reason is never required."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:753
+#: src/Admin/RequestsAdmin.php:764
 #: src/Service/WithdrawPrivacyService.php:76
 msgid "Declaration"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:760
+#: src/Admin/RequestsAdmin.php:771
 msgid "Recorded before 1.4.0, when the declaration was not stored. The acknowledgement email sent at the time carries it."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:766
+#: src/Admin/RequestsAdmin.php:777
 msgid "Status and your note"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:806
-#: src/Admin/RequestsAdmin.php:903
+#: src/Admin/RequestsAdmin.php:817
+#: src/Admin/RequestsAdmin.php:914
 msgid "Item"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:807
-#: src/Admin/RequestsAdmin.php:817
+#: src/Admin/RequestsAdmin.php:818
+#: src/Admin/RequestsAdmin.php:828
 msgid "Decision"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:808
-#: src/Admin/RequestsAdmin.php:823
+#: src/Admin/RequestsAdmin.php:819
+#: src/Admin/RequestsAdmin.php:834
 msgid "Reason (required to reject)"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:818
+#: src/Admin/RequestsAdmin.php:829
 msgid "Not decided"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:819
+#: src/Admin/RequestsAdmin.php:830
 msgid "Accept"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:820
+#: src/Admin/RequestsAdmin.php:831
 msgid "Reject"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:829
+#: src/Admin/RequestsAdmin.php:840
 msgid "Note to the customer (optional)"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:832
+#: src/Admin/RequestsAdmin.php:843
 msgid "Accepting every item accepts the request, rejecting every item rejects it, and a mix marks it partially accepted. The customer gets the matching email with each item's decision."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:833
+#: src/Admin/RequestsAdmin.php:844
 msgid "Save item decisions"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:852
+#: src/Admin/RequestsAdmin.php:863
 msgid "No order with that number."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:853
+#: src/Admin/RequestsAdmin.php:864
 msgid "Give the consumer's name and a valid email address."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:854
+#: src/Admin/RequestsAdmin.php:865
 msgid "Choose how the declaration reached you."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:855
+#: src/Admin/RequestsAdmin.php:866
 msgid "Give the date and time you received the declaration. It cannot be in the future."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:856
+#: src/Admin/RequestsAdmin.php:867
 msgid "Enter a quantity for at least one item that is still open."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:865
+#: src/Admin/RequestsAdmin.php:876
 msgid "Record a withdrawal declaration that reached you outside the online form. It is logged like any other request and written to the order notes. Your refund deadline counts from the date you received it (Directive 2011/83/EU, Article 13(1))."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:875
+#: src/Admin/RequestsAdmin.php:886
 #: templates/form-lookup.php:66
 #: templates/form-unmatched.php:74
 msgid "Order number"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:877
+#: src/Admin/RequestsAdmin.php:888
 msgid "Find order"
 msgstr ""
 
 #. translators: %s: order number
-#: src/Admin/RequestsAdmin.php:896
+#: src/Admin/RequestsAdmin.php:907
 #, php-format
 msgid "Order #%s"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:904
+#: src/Admin/RequestsAdmin.php:915
 msgid "Still open"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:905
+#: src/Admin/RequestsAdmin.php:916
 msgid "Quantity declared"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:933
+#: src/Admin/RequestsAdmin.php:944
 msgid "Date and time received"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:936
+#: src/Admin/RequestsAdmin.php:947
 msgid "When the declaration reached you, for a letter the day it arrived. Your refund deadline counts from this moment (Article 13(1)). A declaration sent before the withdrawal period ended is in time (Article 11(2)), so if it is flagged as late, check when it was sent."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:940
+#: src/Admin/RequestsAdmin.php:951
 msgid "Name of consumer"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:944
+#: src/Admin/RequestsAdmin.php:955
 msgid "Email"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:952
+#: src/Admin/RequestsAdmin.php:963
 msgid "Acknowledgement"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:953
+#: src/Admin/RequestsAdmin.php:964
 msgid "Email the customer the usual acknowledgement with a copy of the declaration"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:956
+#: src/Admin/RequestsAdmin.php:967
 msgid "Record declaration"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:989
+#: src/Admin/RequestsAdmin.php:1000
 msgid "Why. Required to reject, and printed in the email the customer receives."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:991
+#: src/Admin/RequestsAdmin.php:1002
 msgid "Why (needed to reject)"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:993
+#: src/Admin/RequestsAdmin.php:1004
 msgid "Save"
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:1000
+#: src/Admin/RequestsAdmin.php:1011
 msgid "Mark this request as cancelled by the customer? This cannot be undone."
 msgstr ""
 
-#: src/Admin/RequestsAdmin.php:1000
+#: src/Admin/RequestsAdmin.php:1011
 msgid "Customer cancelled (by post or phone)"
 msgstr ""
 

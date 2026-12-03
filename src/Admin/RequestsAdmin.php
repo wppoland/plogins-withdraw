@@ -166,6 +166,17 @@ final class RequestsAdmin implements HasHooks
             $this->announceStatusChange($id, $status, $was);
         }
 
+        /**
+         * Fires after the shop saved a decision on each declared item, also
+         * when the request status stays the same (one partial acceptance
+         * changed to another). Each line in the request's `items` carries
+         * `resolution` (accepted or rejected) and `resolution_note`.
+         *
+         * @param int    $id     Request id.
+         * @param string $status What the decisions add up to: accepted, partial or rejected.
+         */
+        do_action('withdraw/items_resolved', $id, $status);
+
         wp_safe_redirect(add_query_arg(['page' => self::PAGE, 'request' => $id, 'updated' => '1'], admin_url('admin.php')));
         exit;
     }
