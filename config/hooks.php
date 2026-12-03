@@ -13,6 +13,7 @@ use Withdraw\Frontend\RequestStatus;
 use Withdraw\Frontend\WithdrawLink;
 use Withdraw\Service\DigitalConsentService;
 use Withdraw\Service\EmailService;
+use Withdraw\Service\OrderStatus;
 use Withdraw\Service\ProductExclusion;
 use Withdraw\Service\WithdrawalService;
 
@@ -46,6 +47,9 @@ return is_admin()
         // wp-admin as well, and a rebuild without it breaks the tab.
         MyAccount::class,
         WithdrawLink::class,
+        // Both branches: an order holding a status nobody registered drops
+        // out of every list that request builds.
+        OrderStatus::class,
     ]
     : [
         WithdrawalService::class,
@@ -59,4 +63,5 @@ return is_admin()
         // The PDF download answers on template_redirect, a storefront request.
         RequestStatus::class,
         WithdrawLink::class,
+        OrderStatus::class,
     ];

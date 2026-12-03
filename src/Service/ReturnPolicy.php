@@ -33,7 +33,7 @@ final class ReturnPolicy
     public const REFUND_DAYS = 14;
 
     /** Statuses that still owe the customer money. */
-    private const OWES_REFUND = ['pending', 'accepted'];
+    private const OWES_REFUND = ['pending', 'accepted', 'partial'];
 
     /**
      * When the refund is due for a stored request, or 0 when it is not owed or

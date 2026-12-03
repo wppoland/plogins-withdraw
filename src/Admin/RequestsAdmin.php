@@ -7,6 +7,7 @@ namespace Withdraw\Admin;
 use Withdraw\Contract\HasHooks;
 use Withdraw\Service\RequestRepository;
 use Withdraw\Service\ReturnPolicy;
+use Withdraw\Service\WithdrawalService;
 
 defined('ABSPATH') || exit;
 
@@ -19,8 +20,10 @@ final class RequestsAdmin implements HasHooks
 {
     public const PAGE = 'plogins-withdraw-requests';
 
-    public function __construct(private readonly RequestRepository $repository)
-    {
+    public function __construct(
+        private readonly RequestRepository $repository,
+        private readonly WithdrawalService $withdrawals,
+    ) {
     }
 
     public function registerHooks(): void
@@ -29,6 +32,142 @@ final class RequestsAdmin implements HasHooks
         add_action('admin_post_withdraw_set_status', [$this, 'handleStatusChange']);
         add_action('admin_post_withdraw_mark_cancelled', [$this, 'handleMarkCancelled']);
         add_action('admin_post_withdraw_export_csv', [$this, 'handleExportCsv']);
+        add_action('admin_post_withdraw_resolve_items', [$this, 'handleResolveItems']);
+        add_action('admin_post_withdraw_add_declaration', [$this, 'handleAddDeclaration']);
+        add_action('add_meta_boxes', [$this, 'addOrderMetaBox']);
+    }
+
+    /**
+     * The order screen's own box: the declarations on this order and the way
+     * in to record one received by phone, post, email or in person.
+     *
+     * A link to the Add declaration screen rather than fields here, because
+     * the box sits inside the order's own form and a nested form is invalid.
+     * The screen id helper covers HPOS and posts alike.
+     */
+    public function addOrderMetaBox(): void
+    {
+        if (! function_exists('wc_get_page_screen_id') || ! current_user_can('manage_woocommerce')) {
+            return;
+        }
+        add_meta_box('withdraw-declarations', __('Withdrawal declarations', 'plogins-withdraw'), [$this, 'renderOrderMetaBox'], wc_get_page_screen_id('shop-order'), 'side');
+    }
+
+    /** @param mixed $postOrOrder WP_Post on the posts screen, WC_Order under HPOS. */
+    public function renderOrderMetaBox($postOrOrder): void
+    {
+        $order = $postOrOrder instanceof \WP_Post ? wc_get_order($postOrOrder->ID) : $postOrOrder;
+        if (! $order instanceof \WC_Order) {
+            return;
+        }
+        $rows = $this->repository->onOrder($order->get_id());
+        if ($rows === []) {
+            echo '<p>' . esc_html__('No withdrawal declarations on this order.', 'plogins-withdraw') . '</p>';
+        } else {
+            echo '<ul>';
+            foreach ($rows as $r) {
+                printf(
+                    '<li><a href="%s">#%d</a> %s, %s</li>',
+                    esc_url(add_query_arg(['page' => self::PAGE, 'request' => (int) $r->id], admin_url('admin.php'))),
+                    (int) $r->id,
+                    esc_html(RequestRepository::statusLabel((string) $r->status)),
+                    esc_html((string) mysql2date((string) get_option('date_format'), (string) $r->created_at)),
+                );
+            }
+            echo '</ul>';
+        }
+        printf(
+            '<p><a class="button" href="%s">%s</a></p>',
+            esc_url(add_query_arg(['page' => self::PAGE, 'view' => 'add', 'order' => $order->get_id()], admin_url('admin.php'))),
+            esc_html__('Add declaration', 'plogins-withdraw'),
+        );
+    }
+
+    /**
+     * Record a declaration the shop received outside the form.
+     */
+    public function handleAddDeclaration(): void
+    {
+        if (! current_user_can('manage_woocommerce')) {
+            wp_die(esc_html__('Permission denied.', 'plogins-withdraw'));
+        }
+        check_admin_referer('withdraw_add_declaration');
+
+        $orderId  = isset($_POST['order_id']) ? absint(wp_unslash($_POST['order_id'])) : 0;
+        $order    = wc_get_order($orderId);
+        $qty      = isset($_POST['qty']) && is_array($_POST['qty']) ? array_map('absint', wp_unslash($_POST['qty'])) : [];
+        $name     = isset($_POST['customer_name']) ? sanitize_text_field(wp_unslash($_POST['customer_name'])) : '';
+        $email    = isset($_POST['customer_email']) ? sanitize_email(wp_unslash($_POST['customer_email'])) : '';
+        $reason   = isset($_POST['reason']) ? sanitize_textarea_field(wp_unslash($_POST['reason'])) : '';
+        $channel  = isset($_POST['channel']) ? sanitize_key(wp_unslash($_POST['channel'])) : '';
+        $received = isset($_POST['received_at']) ? sanitize_text_field(wp_unslash($_POST['received_at'])) : '';
+        $ack      = ! empty($_POST['acknowledge']);
+
+        // The moment it reached the shop, in site time, never in the future:
+        // every deadline counts from here.
+        $when = \DateTimeImmutable::createFromFormat('Y-m-d\\TH:i', $received, wp_timezone());
+        $now  = new \DateTimeImmutable('now', wp_timezone());
+
+        $error = match (true) {
+            ! $order instanceof \WC_Order                       => 'order',
+            $name === '' || ! is_email($email)                 => 'contact',
+            ! in_array($channel, RequestRepository::CHANNELS, true) => 'channel',
+            ! $when instanceof \DateTimeImmutable || $when > $now => 'date',
+            default                                            => '',
+        };
+
+        $id = $error === '' && $order instanceof \WC_Order && $when instanceof \DateTimeImmutable
+            ? $this->withdrawals->recordForShop($order, $qty, $name, $email, $reason, $channel, $when->format('Y-m-d H:i:s'), $ack)
+            : 0;
+
+        if ($id < 1) {
+            wp_safe_redirect(add_query_arg(
+                ['page' => self::PAGE, 'view' => 'add', 'order' => $orderId, 'wd_error' => $error !== '' ? $error : 'items'],
+                admin_url('admin.php'),
+            ));
+            exit;
+        }
+
+        wp_safe_redirect(add_query_arg(['page' => self::PAGE, 'request' => $id, 'added' => '1'], admin_url('admin.php')));
+        exit;
+    }
+
+    /**
+     * Accept or reject each declared line, with a reason for every rejected
+     * one. The request ends up accepted, rejected or partially accepted, and
+     * the customer is told through the same status emails.
+     */
+    public function handleResolveItems(): void
+    {
+        if (! current_user_can('manage_woocommerce')) {
+            wp_die(esc_html__('Permission denied.', 'plogins-withdraw'));
+        }
+        $id = isset($_POST['request_id']) ? absint(wp_unslash($_POST['request_id'])) : 0;
+        check_admin_referer('withdraw_resolve_items_' . $id);
+
+        $resolutions = isset($_POST['resolution']) && is_array($_POST['resolution']) ? array_map('sanitize_key', wp_unslash($_POST['resolution'])) : [];
+        $notes       = isset($_POST['line_note']) && is_array($_POST['line_note']) ? array_map('sanitize_textarea_field', wp_unslash($_POST['line_note'])) : [];
+        $note        = isset($_POST['status_note']) ? sanitize_textarea_field(wp_unslash($_POST['status_note'])) : '';
+
+        $decisions = [];
+        foreach ($resolutions as $i => $resolution) {
+            $decisions[(int) $i] = ['resolution' => (string) $resolution, 'note' => (string) ($notes[$i] ?? '')];
+        }
+
+        $before = $this->repository->find($id);
+        $was    = is_object($before) ? (string) $before->status : '';
+        $status = $this->repository->resolveItems($id, $decisions, $note);
+
+        if ($status === '') {
+            wp_safe_redirect(add_query_arg(['page' => self::PAGE, 'request' => $id, 'wd_error' => 'lines'], admin_url('admin.php')));
+            exit;
+        }
+        if ($status !== $was) {
+            $this->announceStatusChange($id, $status, $was);
+        }
+
+        wp_safe_redirect(add_query_arg(['page' => self::PAGE, 'request' => $id, 'updated' => '1'], admin_url('admin.php')));
+        exit;
     }
 
     public function addMenuPage(): void
@@ -77,7 +216,7 @@ final class RequestsAdmin implements HasHooks
                     /* translators: 1: request id, 2: new status */
                     __('Withdrawal declaration #%1$d marked as %2$s.', 'plogins-withdraw'),
                     $id,
-                    $status,
+                    RequestRepository::statusLabel($status),
                 ),
             );
         }
@@ -121,6 +260,13 @@ final class RequestsAdmin implements HasHooks
                 admin_url('admin.php'),
             ));
             exit;
+        }
+
+        // Partially accepted is the sum of per-line decisions, never a choice
+        // on its own; re-saving it keeps the lines and only edits the note.
+        $current = $id > 0 ? $this->repository->find($id) : null;
+        if ($status === 'partial' && (! is_object($current) || $current->status !== 'partial')) {
+            $id = 0;
         }
 
         if ($id > 0) {
@@ -221,6 +367,7 @@ final class RequestsAdmin implements HasHooks
             'Submitted At',
             'Updated At',
             'Admin Note',
+            'Channel',
         ]);
 
         foreach ($rows as $r) {
@@ -228,7 +375,11 @@ final class RequestsAdmin implements HasHooks
             $itemParts = [];
             if (is_array($items)) {
                 foreach ($items as $it) {
-                    $itemParts[] = sprintf('%s x%d', (string) ($it['name'] ?? ''), (int) ($it['qty'] ?? 1));
+                    $line = sprintf('%s x%d', (string) ($it['name'] ?? ''), (int) ($it['qty'] ?? 1));
+                    if (! empty($it['resolution'])) {
+                        $line .= ' (' . (string) $it['resolution'] . (! empty($it['resolution_note']) ? ': ' . (string) $it['resolution_note'] : '') . ')';
+                    }
+                    $itemParts[] = $line;
                 }
             }
 
@@ -248,6 +399,7 @@ final class RequestsAdmin implements HasHooks
                 (string) $r->created_at,
                 (string) $r->updated_at,
                 self::escapeCsv((string) ($r->admin_note ?? '')),
+                (string) ($r->channel ?? '') !== '' ? (string) $r->channel : 'online',
             ]);
         }
 
@@ -273,6 +425,13 @@ final class RequestsAdmin implements HasHooks
     public function renderPage(): void
     {
         if (! current_user_can('manage_woocommerce')) {
+            return;
+        }
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view param.
+        if (isset($_GET['view']) && 'add' === $_GET['view']) {
+            $this->renderAdd();
+
             return;
         }
 
@@ -310,6 +469,7 @@ final class RequestsAdmin implements HasHooks
         ?>
         <div class="wrap">
             <h1 class="wp-heading-inline"><?php echo esc_html__('Withdrawal Requests', 'plogins-withdraw'); ?></h1>
+            <a href="<?php echo esc_url(add_query_arg(['page' => self::PAGE, 'view' => 'add'], admin_url('admin.php'))); ?>" class="page-title-action"><?php echo esc_html__('Add declaration', 'plogins-withdraw'); ?></a>
             <a href="<?php echo esc_url(wp_nonce_url(add_query_arg(['action' => 'withdraw_export_csv', 'status' => $filter, 's' => $search], admin_url('admin-post.php')), 'withdraw_export_csv')); ?>" class="page-title-action">
                 <?php echo esc_html__('Export CSV', 'plogins-withdraw'); ?>
             </a>
@@ -496,6 +656,16 @@ final class RequestsAdmin implements HasHooks
             <?php if (isset($_GET['wd_error']) && 'reason' === $_GET['wd_error']) : ?>
                 <div class="notice notice-error"><p><?php echo esc_html__('Say why before rejecting. The reason is printed in the email the customer receives, and it is what your own records will show if the decision is ever questioned.', 'plogins-withdraw'); ?></p></div>
             <?php endif; ?>
+            <?php // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only notice flag. ?>
+            <?php if (isset($_GET['wd_error']) && 'lines' === $_GET['wd_error']) : ?>
+                <div class="notice notice-error"><p><?php echo esc_html__('Decide every item, and give a reason for each one you reject. Nothing was saved.', 'plogins-withdraw'); ?></p></div>
+            <?php endif; ?>
+            <?php // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only notice flag. ?>
+            <?php if (isset($_GET['added'])) : ?>
+                <div class="notice notice-success"><p><?php echo esc_html__('Declaration recorded.', 'plogins-withdraw'); ?></p></div>
+            <?php elseif (isset($_GET['updated'])) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+                <div class="notice notice-success"><p><?php echo esc_html__('Status updated.', 'plogins-withdraw'); ?></p></div>
+            <?php endif; ?>
 
             <table class="widefat striped" style="margin-top:16px;max-width:900px">
                 <tbody>
@@ -532,6 +702,10 @@ final class RequestsAdmin implements HasHooks
                         <td><a href="<?php echo esc_url('mailto:' . (string) $request->customer_email); ?>"><?php echo esc_html((string) $request->customer_email); ?></a></td>
                     </tr>
                     <tr>
+                        <th><?php echo esc_html__('Received', 'plogins-withdraw'); ?></th>
+                        <td><?php echo esc_html(RequestRepository::channelLabel((string) ($request->channel ?? ''))); ?></td>
+                    </tr>
+                    <tr>
                         <th><?php echo esc_html__('Declared on', 'plogins-withdraw'); ?></th>
                         <td><?php echo esc_html(mysql2date($dateFormat, (string) $request->created_at)); ?></td>
                     </tr>
@@ -562,11 +736,7 @@ final class RequestsAdmin implements HasHooks
                     </tr>
                     <tr>
                         <th><?php echo esc_html__('Items', 'plogins-withdraw'); ?></th>
-                        <td>
-                            <?php foreach ($items as $it) : ?>
-                                <div><?php echo esc_html((string) ($it['name'] ?? '')); ?> &times;<?php echo (int) ($it['qty'] ?? 0); ?></div>
-                            <?php endforeach; ?>
-                        </td>
+                        <td><?php $this->renderLines($request, $items); ?></td>
                     </tr>
                     <tr>
                         <th><?php echo esc_html__('Reason given', 'plogins-withdraw'); ?></th>
@@ -603,6 +773,193 @@ final class RequestsAdmin implements HasHooks
     }
 
     /**
+     * The declared lines, each with its decision, and the per-line form while
+     * the request can still be decided. A request with no lines (one that
+     * matched no order) is decided as a whole only.
+     *
+     * @param array<int, mixed> $items
+     */
+    private function renderLines(object $request, array $items): void
+    {
+        $open = in_array((string) $request->status, ['pending', 'accepted', 'partial', 'rejected'], true) && $items !== [];
+        if (! $open) {
+            foreach ($items as $it) {
+                if (! is_array($it)) {
+                    continue;
+                }
+                echo '<div>' . esc_html((string) ($it['name'] ?? '')) . ' &times;' . (int) ($it['qty'] ?? 0);
+                if (! empty($it['resolution'])) {
+                    echo ' <em>' . esc_html(RequestRepository::outcomeText((string) $it['resolution'], (string) ($it['resolution_note'] ?? ''))) . '</em>';
+                }
+                echo '</div>';
+            }
+
+            return;
+        }
+        ?>
+        <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+            <input type="hidden" name="_wpnonce" value="<?php echo esc_attr(wp_create_nonce('withdraw_resolve_items_' . (int) $request->id)); ?>">
+            <input type="hidden" name="action" value="withdraw_resolve_items">
+            <input type="hidden" name="request_id" value="<?php echo (int) $request->id; ?>">
+            <table class="widefat" style="max-width:640px">
+                <thead><tr>
+                    <th><?php echo esc_html__('Item', 'plogins-withdraw'); ?></th>
+                    <th><?php echo esc_html__('Decision', 'plogins-withdraw'); ?></th>
+                    <th><?php echo esc_html__('Reason (required to reject)', 'plogins-withdraw'); ?></th>
+                </tr></thead>
+                <tbody>
+                <?php foreach (array_values($items) as $i => $it) :
+                    $it  = is_array($it) ? $it : [];
+                    $res = (string) ($it['resolution'] ?? ''); ?>
+                    <tr>
+                        <td><?php echo esc_html((string) ($it['name'] ?? '')); ?> &times;<?php echo (int) ($it['qty'] ?? 0); ?></td>
+                        <td>
+                            <select name="resolution[<?php echo (int) $i; ?>]" aria-label="<?php echo esc_attr__('Decision', 'plogins-withdraw'); ?>">
+                                <option value=""><?php echo esc_html__('Not decided', 'plogins-withdraw'); ?></option>
+                                <option value="accepted" <?php selected($res, 'accepted'); ?>><?php echo esc_html__('Accept', 'plogins-withdraw'); ?></option>
+                                <option value="rejected" <?php selected($res, 'rejected'); ?>><?php echo esc_html__('Reject', 'plogins-withdraw'); ?></option>
+                            </select>
+                        </td>
+                        <td><input type="text" class="regular-text" name="line_note[<?php echo (int) $i; ?>]" value="<?php echo esc_attr((string) ($it['resolution_note'] ?? '')); ?>" aria-label="<?php echo esc_attr__('Reason (required to reject)', 'plogins-withdraw'); ?>"></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+            <p>
+                <label for="withdraw-lines-note"><?php echo esc_html__('Note to the customer (optional)', 'plogins-withdraw'); ?></label><br>
+                <textarea id="withdraw-lines-note" name="status_note" rows="2" class="large-text"><?php echo esc_textarea((string) ($request->admin_note ?? '')); ?></textarea>
+            </p>
+            <p class="description"><?php echo esc_html__('Accepting every item accepts the request, rejecting every item rejects it, and a mix marks it partially accepted. The customer gets the matching email with each item\'s decision.', 'plogins-withdraw'); ?></p>
+            <button type="submit" class="button"><?php echo esc_html__('Save item decisions', 'plogins-withdraw'); ?></button>
+        </form>
+        <?php
+    }
+
+    /**
+     * Record a declaration received by phone, post, email or in person: find
+     * the order first, then the lines, the contact and the channel.
+     */
+    private function renderAdd(): void
+    {
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only view params; the write verifies its own nonce.
+        $orderId = isset($_GET['order']) ? absint(wp_unslash($_GET['order'])) : 0;
+        $number  = isset($_GET['order_number']) ? sanitize_text_field(wp_unslash($_GET['order_number'])) : '';
+        $error   = isset($_GET['wd_error']) ? sanitize_key(wp_unslash($_GET['wd_error'])) : '';
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
+        $order = $orderId > 0 ? wc_get_order($orderId) : ($number !== '' ? $this->withdrawals->findOrder($number) : null);
+
+        $messages = [
+            'order'   => __('No order with that number.', 'plogins-withdraw'),
+            'contact' => __('Give the consumer\'s name and a valid email address.', 'plogins-withdraw'),
+            'channel' => __('Choose how the declaration reached you.', 'plogins-withdraw'),
+            'date'    => __('Give the date and time you received the declaration. It cannot be in the future.', 'plogins-withdraw'),
+            'items'   => __('Enter a quantity for at least one item that is still open.', 'plogins-withdraw'),
+        ];
+        if ($number !== '' && ! $order instanceof \WC_Order) {
+            $error = 'order';
+        }
+        ?>
+        <div class="wrap">
+            <h1 class="wp-heading-inline"><?php echo esc_html__('Add declaration', 'plogins-withdraw'); ?></h1>
+            <a href="<?php echo esc_url(add_query_arg(['page' => self::PAGE], admin_url('admin.php'))); ?>" class="page-title-action"><?php echo esc_html__('Back to the log', 'plogins-withdraw'); ?></a>
+            <p><?php echo esc_html__('Record a withdrawal declaration that reached you outside the online form. It is logged like any other request and written to the order notes. Your refund deadline counts from the date you received it (Directive 2011/83/EU, Article 13(1)).', 'plogins-withdraw'); ?></p>
+            <?php if (isset($messages[$error])) : ?>
+                <div class="notice notice-error"><p><?php echo esc_html($messages[$error]); ?></p></div>
+            <?php endif; ?>
+
+            <?php if (! $order instanceof \WC_Order) : ?>
+                <form method="get">
+                    <input type="hidden" name="page" value="<?php echo esc_attr(self::PAGE); ?>">
+                    <input type="hidden" name="view" value="add">
+                    <p>
+                        <label for="withdraw-add-number"><?php echo esc_html__('Order number', 'plogins-withdraw'); ?></label><br>
+                        <input type="text" id="withdraw-add-number" name="order_number" value="<?php echo esc_attr($number); ?>" required>
+                        <button type="submit" class="button"><?php echo esc_html__('Find order', 'plogins-withdraw'); ?></button>
+                    </p>
+                </form>
+            </div>
+                <?php
+                return;
+            endif;
+
+            $committed = $this->repository->committedQuantities($order->get_id()) ?? [];
+            $name      = trim($order->get_billing_first_name() . ' ' . $order->get_billing_last_name());
+            ?>
+            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                <input type="hidden" name="_wpnonce" value="<?php echo esc_attr(wp_create_nonce('withdraw_add_declaration')); ?>">
+                <input type="hidden" name="action" value="withdraw_add_declaration">
+                <input type="hidden" name="order_id" value="<?php echo (int) $order->get_id(); ?>">
+                <h2>
+                    <?php
+                    echo esc_html(sprintf(
+                        /* translators: %s: order number */
+                        __('Order #%s', 'plogins-withdraw'),
+                        $order->get_order_number(),
+                    ));
+                    ?>
+                </h2>
+                <table class="widefat striped" style="max-width:640px">
+                    <thead><tr>
+                        <th><?php echo esc_html__('Item', 'plogins-withdraw'); ?></th>
+                        <th><?php echo esc_html__('Still open', 'plogins-withdraw'); ?></th>
+                        <th><?php echo esc_html__('Quantity declared', 'plogins-withdraw'); ?></th>
+                    </tr></thead>
+                    <tbody>
+                    <?php foreach ($order->get_items() as $itemId => $item) :
+                        if (! $item instanceof \WC_Order_Item_Product) {
+                            continue;
+                        }
+                        $left = max(0, (int) $item->get_quantity() - ($committed[(int) $itemId] ?? 0)); ?>
+                        <tr>
+                            <td><label for="withdraw-qty-<?php echo (int) $itemId; ?>"><?php echo esc_html($item->get_name()); ?></label></td>
+                            <td><?php echo (int) $left; ?></td>
+                            <td><input type="number" id="withdraw-qty-<?php echo (int) $itemId; ?>" name="qty[<?php echo (int) $itemId; ?>]" min="0" max="<?php echo (int) $left; ?>" value="0" <?php disabled($left, 0); ?>></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+                <table class="form-table" role="presentation">
+                    <tr>
+                        <th scope="row"><label for="withdraw-add-channel"><?php echo esc_html__('Received', 'plogins-withdraw'); ?></label></th>
+                        <td>
+                            <select id="withdraw-add-channel" name="channel" required>
+                                <?php foreach (RequestRepository::CHANNELS as $ch) : ?>
+                                    <option value="<?php echo esc_attr($ch); ?>"><?php echo esc_html(RequestRepository::channelLabel($ch)); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="withdraw-add-date"><?php echo esc_html__('Date and time received', 'plogins-withdraw'); ?></label></th>
+                        <td>
+                            <input type="datetime-local" id="withdraw-add-date" name="received_at" required value="<?php echo esc_attr(current_time('Y-m-d\TH:i')); ?>" max="<?php echo esc_attr(current_time('Y-m-d\TH:i')); ?>">
+                            <p class="description"><?php echo esc_html__('When the declaration reached you, for a letter the day it arrived. Your refund deadline counts from this moment (Article 13(1)). A declaration sent before the withdrawal period ended is in time (Article 11(2)), so if it is flagged as late, check when it was sent.', 'plogins-withdraw'); ?></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="withdraw-add-name"><?php echo esc_html__('Name of consumer', 'plogins-withdraw'); ?></label></th>
+                        <td><input type="text" id="withdraw-add-name" class="regular-text" name="customer_name" required value="<?php echo esc_attr($name); ?>"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="withdraw-add-email"><?php echo esc_html__('Email', 'plogins-withdraw'); ?></label></th>
+                        <td><input type="email" id="withdraw-add-email" class="regular-text" name="customer_email" required value="<?php echo esc_attr($order->get_billing_email()); ?>"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="withdraw-add-reason"><?php echo esc_html__('Reason given', 'plogins-withdraw'); ?></label></th>
+                        <td><textarea id="withdraw-add-reason" class="large-text" rows="2" name="reason"></textarea></td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><?php echo esc_html__('Acknowledgement', 'plogins-withdraw'); ?></th>
+                        <td><label><input type="checkbox" name="acknowledge" value="1" checked> <?php echo esc_html__('Email the customer the usual acknowledgement with a copy of the declaration', 'plogins-withdraw'); ?></label></td>
+                    </tr>
+                </table>
+                <?php submit_button(__('Record declaration', 'plogins-withdraw')); ?>
+            </form>
+        </div>
+        <?php
+    }
+
+    /**
      * The status control, shared by the list and the detail screen.
      *
      * The note travels with the status rather than sitting on a screen of its
@@ -624,7 +981,7 @@ final class RequestsAdmin implements HasHooks
             <input type="hidden" name="action" value="withdraw_set_status">
             <input type="hidden" name="request_id" value="<?php echo (int) $request->id; ?>">
             <select name="status">
-                <?php foreach (array_diff(RequestRepository::STATUSES, ['cancelled']) as $st) : ?>
+                <?php foreach (array_diff(RequestRepository::STATUSES, $request->status === 'partial' ? ['cancelled'] : ['cancelled', 'partial']) as $st) : ?>
                     <option value="<?php echo esc_attr($st); ?>" <?php selected($request->status, $st); ?>><?php echo esc_html(RequestRepository::statusLabel($st)); ?></option>
                 <?php endforeach; ?>
             </select>

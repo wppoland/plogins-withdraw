@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 /**
- * Plugin Name:       Plogins Withdraw - Right of Withdrawal Button for WooCommerce
+ * Plugin Name:       Withdraw - Right of Withdrawal Button for WooCommerce
  * Plugin URI:        https://plogins.com/plogins-withdraw/
  * Description:       EU right-of-withdrawal button and form (Directive 2023/2673, Art. 11a): let customers submit full or partial withdrawal requests for their orders, with an admin log and email notifications.
- * Version:           1.13.2
+ * Version:           1.14.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            WPPoland
@@ -25,7 +25,7 @@ namespace Withdraw;
 
 defined('ABSPATH') || exit;
 
-const VERSION     = '1.13.2';
+const VERSION     = '1.14.0';
 
 define('WITHDRAW_FILE', __FILE__);
 define('WITHDRAW_DIR', plugin_dir_path(__FILE__));
@@ -52,7 +52,7 @@ add_action('plugins_loaded', static function (): void {
         add_action('admin_notices', static function (): void {
             printf(
                 '<div class="notice notice-error"><p>%s</p></div>',
-                esc_html__('Plogins Withdraw requires WooCommerce to be installed and active.', 'plogins-withdraw'),
+                esc_html__('Withdraw requires WooCommerce to be installed and active.', 'plogins-withdraw'),
             );
         });
         return;

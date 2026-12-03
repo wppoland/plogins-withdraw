@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Withdraw\Email;
 
+use Withdraw\Service\RequestRepository;
+
 defined('ABSPATH') || exit;
 
 /**
@@ -36,6 +38,18 @@ abstract class AbstractStatusEmail extends AbstractWithdrawEmail
     /** The one status this message answers to. */
     abstract protected function status(): string;
 
+    /**
+     * Every status this message is sent for. The acceptance also answers a
+     * partial acceptance, because the accepted lines need the same return
+     * information.
+     *
+     * @return list<string>
+     */
+    protected function answers(): array
+    {
+        return [$this->status()];
+    }
+
     /** Today's wording for this status, before the shop or a filter touches it. */
     abstract protected function get_default_body(): string;
 
@@ -43,7 +57,7 @@ abstract class AbstractStatusEmail extends AbstractWithdrawEmail
     {
         unset($previousStatus);
 
-        if ($status !== $this->status()) {
+        if (! in_array($status, $this->answers(), true)) {
             return;
         }
 
@@ -86,6 +100,8 @@ abstract class AbstractStatusEmail extends AbstractWithdrawEmail
             // told only that the answer is no cannot do anything with it.
             'admin_note' => trim((string) ($this->request->admin_note ?? '')),
             'status_url' => $this->statusUrl(),
+            // The per-line decision, when the shop decided line by line.
+            'item_outcomes' => is_object($this->request) ? RequestRepository::itemOutcomes($this->request) : [],
         ];
     }
 }

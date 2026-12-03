@@ -410,6 +410,109 @@ final class WithdrawalService implements HasHooks
         return $this->renderConfirmation($order, $items, $id, $receiptHash);
     }
 
+    /**
+     * A declaration the shop received outside the form (phone, post, email,
+     * in person) and records itself.
+     *
+     * Same row, same order note and same `withdraw/declared` as the form, so
+     * add-ons and the log treat it like any other declaration. The shop's
+     * own record is not refused for the deadline or the order status: it is
+     * flagged as late instead, for the shop to decide. Quantities are clamped
+     * to what earlier declarations left open, as on the form.
+     *
+     * @param array<int,int> $qty        Order item id => quantity declared.
+     * @param string         $receivedAt Site-time 'Y-m-d H:i:s' the declaration reached the shop.
+     * @return int Request id, or 0 when no quantity survived.
+     */
+    public function recordForShop(\WC_Order $order, array $qty, string $name, string $email, string $reason, string $channel, string $receivedAt, bool $acknowledge): int
+    {
+        $committed = $this->repository->committedQuantities($order->get_id()) ?? [];
+        $items     = [];
+        foreach ($order->get_items() as $itemId => $item) {
+            if (! $item instanceof \WC_Order_Item_Product) {
+                continue;
+            }
+            $open = (int) $item->get_quantity() - ($committed[(int) $itemId] ?? 0);
+            $want = min(absint($qty[(int) $itemId] ?? 0), $open);
+            if ($want > 0) {
+                $items[] = ['item_id' => (int) $itemId, 'product_id' => (int) $item->get_product_id(), 'name' => (string) $item->get_name(), 'qty' => $want];
+            }
+        }
+        if ($items === [] || ! in_array($channel, RequestRepository::CHANNELS, true)) {
+            return 0;
+        }
+
+        $s           = $this->settings();
+        $received    = (int) strtotime($receivedAt);
+        $receivedUtc = (int) get_gmt_from_date($receivedAt, 'U');
+        $late        = $receivedUtc > self::deadline($order, (int) $s['period_days'], (int) ($s['grace_days'] ?? 0));
+        $when        = (string) mysql2date(get_option('date_format') . ' ' . get_option('time_format'), $receivedAt);
+        $channelText = RequestRepository::channelLabel($channel);
+
+        // Not in the consumer's voice: nobody confirmed these words on screen,
+        // so the record says who wrote it down, from what, and when.
+        $declaration = sprintf(
+            /* translators: 1: how the declaration arrived (e.g. "By phone"), 2: date and time received, 3: item list, 4: order number, 5: consumer name, 6: consumer email */
+            __("Withdrawal declaration received by the shop. Channel: %1\$s. Received on: %2\$s.\nThe consumer withdraws from the contract of sale of the following goods:\n%3\$s\n\nOrder #%4\$s.\nName of consumer: %5\$s\nContact: %6\$s", 'plogins-withdraw'),
+            $channelText,
+            $when,
+            implode("\n", array_map(static fn (array $i): string => sprintf('- %s x%d', $i['name'], $i['qty']), $items)),
+            $order->get_order_number(),
+            $name,
+            $email,
+        );
+        $token = hash('sha256', (string) $order->get_id() . '|' . $email . '|' . $declaration . '|' . (string) $received);
+
+        $id = $this->repository->create($order->get_id(), $email, $items, $reason, $token, $name, $declaration, $late, '', $channel, $receivedAt);
+        if ($id < 1) {
+            return 0;
+        }
+
+        $user = wp_get_current_user();
+        $order->add_order_note(
+            sprintf(
+                /* translators: 1: request id, 2: channel, 3: date and time received, 4: shop user name, 5: item list */
+                __("Withdrawal declaration #%1\$d recorded by the shop (%2\$s, received %3\$s, entered by %4\$s).\n%5\$s", 'plogins-withdraw'),
+                $id,
+                $channelText,
+                $when,
+                $user->exists() ? $user->display_name : '-',
+                implode("\n", array_map(static fn (array $i): string => sprintf('- %s x%d', $i['name'], $i['qty']), $items)),
+            ) . ($late ? "\n" . __('Submitted after the withdrawal deadline. Check the delivery date before you decide.', 'plogins-withdraw') : ''),
+        );
+
+        // The acknowledgement listens on withdraw/declared like for the form;
+        // the shop may have already confirmed in person or by letter.
+        $skip = static fn (): bool => false;
+        if (! $acknowledge) {
+            add_filter('withdraw/send_acknowledgement', $skip);
+        }
+
+        /** This action is documented in handleSubmit() above. */
+        do_action('withdraw/declared', $id, $order, $received);
+
+        remove_filter('withdraw/send_acknowledgement', $skip);
+
+        return $id;
+    }
+
+    /**
+     * An order from the number the shop shows, or from its id.
+     */
+    public function findOrder(string $number): ?\WC_Order
+    {
+        $number = trim($number);
+        if ($number === '') {
+            return null;
+        }
+        $order = $this->resolveOrderNumber($number);
+        if (! $order instanceof \WC_Order && ctype_digit($number)) {
+            $order = wc_get_order((int) $number);
+        }
+
+        return $order instanceof \WC_Order ? $order : null;
+    }
+
     /* --------------------------------------------------------------------- */
 
     /**
@@ -992,6 +1095,11 @@ final class WithdrawalService implements HasHooks
         ];
 
         $allowed = (array) $s['eligible_statuses'];
+        // An order already moved to Withdrawal by an earlier declaration can
+        // still take one for the goods that are left.
+        if (OrderStatus::registered()) {
+            $allowed[] = OrderStatus::SLUG;
+        }
         if (! in_array($order->get_status(), $allowed, true)) {
             return $deny(__('This order is not in a status that can be withdrawn.', 'plogins-withdraw'));
         }

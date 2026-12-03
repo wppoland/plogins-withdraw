@@ -19,7 +19,13 @@ final class RequestRepository
      * still pending. It covers nothing in committedQuantities(), so the same
      * goods can be declared again.
      */
-    public const STATUSES = ['pending', 'accepted', 'rejected', 'processed', 'cancelled'];
+    public const STATUSES = ['pending', 'accepted', 'partial', 'rejected', 'processed', 'cancelled'];
+
+    /**
+     * How a shop-recorded declaration reached the shop. An empty channel is
+     * the online form, which is every row stored before 1.14.0.
+     */
+    public const CHANNELS = ['phone', 'post', 'email', 'in_person'];
 
     /** The translated name of a status, shared by the order column and My Account. */
     public static function statusLabel(string $status): string
@@ -27,12 +33,97 @@ final class RequestRepository
         $labels = [
             'pending'   => _x('Pending', 'withdrawal request status', 'plogins-withdraw'),
             'accepted'  => _x('Accepted', 'withdrawal request status', 'plogins-withdraw'),
+            'partial'   => _x('Partially accepted', 'withdrawal request status', 'plogins-withdraw'),
             'rejected'  => _x('Rejected', 'withdrawal request status', 'plogins-withdraw'),
             'processed' => _x('Processed', 'withdrawal request status', 'plogins-withdraw'),
             'cancelled' => _x('Cancelled', 'withdrawal request status', 'plogins-withdraw'),
         ];
 
         return $labels[$status] ?? ucfirst($status);
+    }
+
+    /** The translated name of a declaration channel; the online form for ''. */
+    public static function channelLabel(string $channel): string
+    {
+        $labels = [
+            'phone'     => __('By phone', 'plogins-withdraw'),
+            'post'      => __('By post', 'plogins-withdraw'),
+            'email'     => __('By email', 'plogins-withdraw'),
+            'in_person' => __('In person', 'plogins-withdraw'),
+        ];
+
+        return $labels[$channel] ?? __('Online form', 'plogins-withdraw');
+    }
+
+    /** One line's decision in a sentence: "Accepted", or "Not accepted: <reason>". */
+    public static function outcomeText(string $resolution, string $note): string
+    {
+        return match ($resolution) {
+            'accepted' => __('Accepted', 'plogins-withdraw'),
+            /* translators: %s: the shop's reason for not accepting this item */
+            'rejected' => sprintf(__('Not accepted: %s', 'plogins-withdraw'), $note),
+            default    => __('Not decided yet', 'plogins-withdraw'),
+        };
+    }
+
+    /**
+     * The status a set of per-line decisions adds up to: every line accepted,
+     * every line rejected, or a mix. '' while any line is undecided.
+     *
+     * @param array<int, mixed> $items Decoded `items` column.
+     */
+    public static function outcome(array $items): string
+    {
+        $seen = [];
+        foreach ($items as $item) {
+            $resolution = is_array($item) ? (string) ($item['resolution'] ?? '') : '';
+            if (! in_array($resolution, ['accepted', 'rejected'], true)) {
+                return '';
+            }
+            $seen[$resolution] = true;
+        }
+
+        if (count($seen) !== 1) {
+            return $seen === [] ? '' : 'partial';
+        }
+
+        return (string) array_key_first($seen);
+    }
+
+    /**
+     * The declared lines with their per-line decision, for the customer and
+     * the shop. Empty unless the request was decided line by line (a mix, or
+     * a reason on a line): a whole-request decision says it once, above.
+     *
+     * @return list<array{name:string, qty:int, resolution:string, note:string}>
+     */
+    public static function itemOutcomes(object $request): array
+    {
+        $items = json_decode((string) ($request->items ?? ''), true);
+        if (! is_array($items) || $items === []) {
+            return [];
+        }
+
+        $out      = [];
+        $perLine  = false;
+        $resolved = [];
+        foreach ($items as $item) {
+            if (! is_array($item)) {
+                continue;
+            }
+            $resolution = (string) ($item['resolution'] ?? '');
+            $note       = (string) ($item['resolution_note'] ?? '');
+            $resolved[$resolution] = true;
+            $perLine = $perLine || $note !== '';
+            $out[]   = [
+                'name'       => (string) ($item['name'] ?? ''),
+                'qty'        => (int) ($item['qty'] ?? 0),
+                'resolution' => $resolution,
+                'note'       => $note,
+            ];
+        }
+
+        return $perLine || count($resolved) > 1 ? $out : [];
     }
 
     /**
@@ -46,7 +137,7 @@ final class RequestRepository
      *
      * @param array<int, array{product_id:int, name:string, qty:int}> $items
      */
-    public function create(int $orderId, string $email, array $items, string $reason, string $token, string $name = '', string $declaration = '', bool $late = false, string $orderHint = ''): int
+    public function create(int $orderId, string $email, array $items, string $reason, string $token, string $name = '', string $declaration = '', bool $late = false, string $orderHint = '', string $channel = '', string $receivedAt = ''): int
     {
         global $wpdb;
 
@@ -66,10 +157,15 @@ final class RequestRepository
                 // The order number as typed, kept only when no order matched
                 // (order_id 0), so the shop can match it by hand.
                 'order_hint'     => $orderHint,
-                'created_at'     => $now,
+                // '' is the online form. A shop-recorded declaration also
+                // carries the moment the shop received it as created_at,
+                // because every deadline counts from that moment, not from
+                // when someone typed it in.
+                'channel'        => $channel,
+                'created_at'     => $receivedAt !== '' ? $receivedAt : $now,
                 'updated_at'     => $now,
             ],
-            ['%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%s'],
+            ['%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%s', '%s'],
         );
 
         return (int) $wpdb->insert_id;
@@ -103,6 +199,27 @@ final class RequestRepository
             $formats[]          = '%s';
         }
 
+        // A whole-request decision is a decision on every line, so the lines
+        // never disagree with the request. Back to pending clears them;
+        // processed keeps whatever was decided.
+        if (is_object($current) && in_array($status, ['pending', 'accepted', 'rejected'], true)) {
+            $items = json_decode((string) $current->items, true);
+            if (is_array($items) && $items !== []) {
+                foreach ($items as $i => $item) {
+                    if (! is_array($item)) {
+                        continue;
+                    }
+                    unset($item['resolution'], $item['resolution_note']);
+                    if ($status !== 'pending') {
+                        $item['resolution'] = $status;
+                    }
+                    $items[$i] = $item;
+                }
+                $data['items'] = (string) wp_json_encode(array_values($items));
+                $formats[]     = '%s';
+            }
+        }
+
         return false !== $wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
             Migrator::table(),
             $data,
@@ -132,6 +249,77 @@ final class RequestRepository
         ));
 
         return $changed === 1;
+    }
+
+    /**
+     * Decide each declared line: accepted, or rejected with its reason.
+     *
+     * Writes the lines and the status they add up to in one UPDATE, and only
+     * when every line is decided. Returns that status, or '' when nothing was
+     * written (unknown or cancelled request, a line left undecided, a
+     * rejected line with no reason).
+     *
+     * @param array<int, array{resolution:string, note:string}> $decisions Keyed by the line's position in `items`.
+     */
+    public function resolveItems(int $id, array $decisions, string $note = ''): string
+    {
+        $current = $this->find($id);
+        if (! is_object($current) || $current->status === 'cancelled') {
+            return '';
+        }
+        $items = json_decode((string) $current->items, true);
+        if (! is_array($items) || $items === []) {
+            return '';
+        }
+
+        foreach (array_values($items) as $i => $item) {
+            $resolution = (string) ($decisions[$i]['resolution'] ?? '');
+            $reason     = trim((string) ($decisions[$i]['note'] ?? ''));
+            if (! is_array($item) || ! in_array($resolution, ['accepted', 'rejected'], true) || ($resolution === 'rejected' && $reason === '')) {
+                return '';
+            }
+            $item['resolution']      = $resolution;
+            $item['resolution_note'] = $resolution === 'rejected' ? $reason : '';
+            $items[$i]               = $item;
+        }
+
+        $status = self::outcome($items);
+        global $wpdb;
+        $written = $wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            Migrator::table(),
+            [
+                'items'      => (string) wp_json_encode(array_values($items)),
+                'status'     => $status,
+                'admin_note' => $note,
+                'updated_at' => current_time('mysql'),
+            ],
+            ['id' => $id],
+            ['%s', '%s', '%s', '%s'],
+            ['%d'],
+        );
+
+        return $written === false ? '' : $status;
+    }
+
+    /**
+     * Every request on one order, newest first, for the order screen.
+     *
+     * @return list<object>
+     */
+    public function onOrder(int $orderId): array
+    {
+        if ($orderId < 1) {
+            return [];
+        }
+        global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        $rows = $wpdb->get_results($wpdb->prepare(
+            'SELECT * FROM %i WHERE order_id = %d ORDER BY id DESC LIMIT 50',
+            Migrator::table(),
+            $orderId,
+        ));
+
+        return is_array($rows) ? array_values($rows) : [];
     }
 
     /** @return object|null */
@@ -166,8 +354,9 @@ final class RequestRepository
     }
 
     /**
-     * Quantity per order line already covered by a pending, accepted or
-     * processed declaration. Rejected ones cover nothing.
+     * Quantity per order line already covered by a pending, accepted, partly
+     * accepted or processed declaration. Rejected ones cover nothing, and
+     * neither does a line rejected inside a partly accepted one.
      *
      * Rows stored before 1.6.0 carry no line id. An open one of those makes the
      * answer unknown (null), and the caller then refuses as it always did;
@@ -180,7 +369,7 @@ final class RequestRepository
         global $wpdb;
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery
         $rows = $wpdb->get_results($wpdb->prepare(
-            "SELECT items, status FROM %i WHERE order_id = %d AND status IN ('pending','accepted','processed')",
+            "SELECT items, status FROM %i WHERE order_id = %d AND status IN ('pending','accepted','partial','processed')",
             Migrator::table(),
             $orderId,
         ));
@@ -193,6 +382,9 @@ final class RequestRepository
                     if ($row->status !== 'processed') {
                         return null;
                     }
+                    continue;
+                }
+                if (($item['resolution'] ?? '') === 'rejected') {
                     continue;
                 }
                 $id       = (int) $item['item_id'];

@@ -8,6 +8,7 @@ use Withdraw\Contract\HasHooks;
 use Withdraw\Migrator;
 use Withdraw\Service\DigitalConsentService;
 use Withdraw\Service\EmailService;
+use Withdraw\Service\OrderStatus;
 use Withdraw\Service\RequestRepository;
 use Withdraw\Service\ReturnPolicy;
 use Withdraw\Service\StatutoryText;
@@ -155,6 +156,7 @@ final class Settings implements HasHooks
             'intro_text'        => sanitize_textarea_field((string) ($in['intro_text'] ?? '')),
             'model_form_text'   => sanitize_textarea_field((string) ($in['model_form_text'] ?? '')),
             'sells'             => in_array((string) ($in['sells'] ?? ''), StatutoryText::SELLS, true) ? (string) $in['sells'] : 'goods',
+            'order_status'      => in_array((string) ($in['order_status'] ?? ''), OrderStatus::TRIGGERS, true) ? (string) $in['order_status'] : '',
         ];
     }
 
@@ -190,7 +192,7 @@ final class Settings implements HasHooks
                     /* translators: 1: pending, 2: accepted, 3: processed, 4: rejected */
                     __('%1$d pending, %2$d accepted, %3$d processed, %4$d rejected', 'plogins-withdraw'),
                     $counts['pending'],
-                    $counts['accepted'],
+                    $counts['accepted'] + ($counts['partial'] ?? 0),
                     $counts['processed'],
                     $counts['rejected'],
                 ));
@@ -308,6 +310,21 @@ final class Settings implements HasHooks
                             <?php if (! is_ssl()) : ?>
                                 <p class="withdraw-note"><?php echo esc_html__('This site is not served over HTTPS. The one-time link travels in a page address and in a form field, so anyone able to watch the connection can read it.', 'plogins-withdraw'); ?></p>
                             <?php endif; ?>
+                        </div>
+                    </section>
+
+                    <section class="withdraw-card">
+                        <header><h2><?php echo esc_html__('Order status', 'plogins-withdraw'); ?></h2></header>
+                        <div class="withdraw-fields">
+                            <p>
+                                <label for="wd-order-status"><?php echo esc_html__('Move the order to the "Withdrawal" status', 'plogins-withdraw'); ?></label>
+                                <select id="wd-order-status" name="<?php echo esc_attr(self::OPTION); ?>[order_status]">
+                                    <option value="" <?php selected((string) $s['order_status'], ''); ?>><?php echo esc_html__('Never (the status is not added)', 'plogins-withdraw'); ?></option>
+                                    <option value="accepted" <?php selected((string) $s['order_status'], 'accepted'); ?>><?php echo esc_html__('When a declaration is accepted in full', 'plogins-withdraw'); ?></option>
+                                    <option value="processed" <?php selected((string) $s['order_status'], 'processed'); ?>><?php echo esc_html__('When a declaration is marked processed', 'plogins-withdraw'); ?></option>
+                                </select>
+                                <?php $help(__('Adds a "Withdrawal" order status and moves the order to it, with an order note, at the step you choose. A partly accepted declaration never moves the order, also not when it is later marked processed, because the customer keeps some of the goods. Analytics are left alone: the refund you make in the order screen is what changes the figures. WooCommerce only allows downloads on a completed order, so in Withdrawal the downloadable items of that whole order stop downloading. Once an order has used the status it stays available even if you switch this off, so such orders do not drop out of the order list.', 'plogins-withdraw')); ?>
+                            </p>
                         </div>
                     </section>
 

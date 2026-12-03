@@ -377,7 +377,7 @@ final class AcknowledgementPdf
             $objects[9 + 2 * $i] = $this->stream($content);
         }
         $info           = 8 + 2 * $pageCount;
-        $objects[$info] = '<< /Title <FEFF' . $this->utf16($title) . '> /Producer (Plogins Withdraw) /CreationDate (D:' . gmdate('YmdHis') . 'Z) >>';
+        $objects[$info] = '<< /Title <FEFF' . $this->utf16($title) . '> /Producer (Withdraw) /CreationDate (D:' . gmdate('YmdHis') . 'Z) >>';
 
         $pdf     = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
         $offsets = [];

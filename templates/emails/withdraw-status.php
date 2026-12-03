@@ -16,6 +16,7 @@
  * @var string         $body_text
  * @var string         $admin_note
  * @var string         $status_url
+ * @var list<array{name:string, qty:int, resolution:string, note:string}> $item_outcomes
  * @var string         $email_heading
  * @var string         $additional_content
  * @var bool           $plain_text
@@ -35,6 +36,14 @@ do_action('woocommerce_email_header', $email_heading, $email); // phpcs:ignore W
 
 <?php if ($admin_note !== '') : ?>
     <p style="white-space:pre-wrap"><?php echo esc_html($admin_note); ?></p>
+<?php endif; ?>
+
+<?php if (! empty($item_outcomes)) : ?>
+    <ul>
+        <?php foreach ($item_outcomes as $withdraw_line) : ?>
+            <li><?php echo esc_html(sprintf('%s x%d: %s', $withdraw_line['name'], $withdraw_line['qty'], \Withdraw\Service\RequestRepository::outcomeText($withdraw_line['resolution'], $withdraw_line['note']))); ?></li>
+        <?php endforeach; ?>
+    </ul>
 <?php endif; ?>
 
 <p>

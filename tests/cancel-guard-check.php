@@ -92,7 +92,7 @@ $admin_cancel = static function (int $id) use ($repo): void {
     $_POST = $_REQUEST = ['request_id' => (string) $id, '_wpnonce' => wp_create_nonce('withdraw_mark_cancelled_' . $id)];
     try {
         // Registered only in wp-admin, so built here.
-        (new \Withdraw\Admin\RequestsAdmin($repo))->handleMarkCancelled();
+        (new \Withdraw\Admin\RequestsAdmin($repo, Plugin::instance()->container()->get(\Withdraw\Service\WithdrawalService::class)))->handleMarkCancelled();
     } catch (\Throwable $e) { // The redirect at the end of the handler.
         unset($e);
     }

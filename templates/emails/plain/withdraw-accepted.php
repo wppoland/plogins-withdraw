@@ -12,7 +12,7 @@
  * @var string         $admin_note
  * @var string         $declaration
  * @var int            $submitted_at
- * @var array<int, array{name:string, qty:int}> $items
+ * @var array<int, array{name:string, qty:int, outcome?:string}> $items
  * @var int            $return_deadline
  * @var int            $return_days
  * @var string         $return_address
@@ -65,7 +65,8 @@ echo "\n";
 if ($items !== []) {
     echo esc_html__('Items withdrawn from', 'plogins-withdraw') . ":\n";
     foreach ($items as $withdraw_item) {
-        echo '- ' . esc_html($withdraw_item['name']) . ' x' . esc_html((string) $withdraw_item['qty']) . "\n";
+        echo '- ' . esc_html($withdraw_item['name']) . ' x' . esc_html((string) $withdraw_item['qty'])
+            . (($withdraw_item['outcome'] ?? '') !== '' ? ': ' . esc_html($withdraw_item['outcome']) : '') . "\n";
     }
     echo "\n";
 }

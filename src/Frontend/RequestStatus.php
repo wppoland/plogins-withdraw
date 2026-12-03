@@ -277,6 +277,7 @@ final class RequestStatus implements HasHooks
 
         $decided = match ($status) {
             'accepted'  => ['label' => __('Accepted', 'plogins-withdraw'), 'state' => 'current', 'date' => $changed],
+            'partial'   => ['label' => __('Partially accepted', 'plogins-withdraw'), 'state' => 'current', 'date' => $changed],
             'rejected'  => ['label' => __('Rejected', 'plogins-withdraw'), 'state' => 'current', 'date' => $changed],
             'processed' => ['label' => __('Accepted', 'plogins-withdraw'), 'state' => 'done', 'date' => ''],
             default     => ['label' => __('Accepted or rejected', 'plogins-withdraw'), 'state' => 'todo', 'date' => ''],

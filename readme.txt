@@ -1,11 +1,11 @@
-=== Plogins Withdraw - Right of Withdrawal Button for WooCommerce ===
+=== Withdraw - Right of Withdrawal Button for WooCommerce ===
 Contributors: motylanogha
-Tags: woocommerce, withdrawal, right of withdrawal, eu, refund
+Tags: withdrawal button, right of withdrawal, eu withdrawal button, withdrawal, consumer rights
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.13.2
+Stable tag: 1.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ One-click EU withdrawal button (Directive 2023/2673) in My Account and order ema
 
 == Description ==
 
-Plogins Withdraw adds an easy withdrawal function to WooCommerce, aligned with **EU Directive 2023/2673** (the "withdrawal button", Art. 11a): a clear way for customers to declare that they withdraw from a distance contract, in full or per item, within the statutory withdrawal period.
+Withdraw adds an easy withdrawal function to WooCommerce, aligned with **EU Directive 2023/2673** (the "withdrawal button", Art. 11a): a clear way for customers to declare that they withdraw from a distance contract, in full or per item, within the statutory withdrawal period.
 
 It is a **request-and-log** plugin: it records the customer's withdrawal declaration, emails a confirmation to the customer and a notification to the shop, and tracks the request status in the admin. It never moves money on its own, you process any refund in the normal WooCommerce order screen, matching the legal model where the customer declares and the trader acts.
 
@@ -29,8 +29,11 @@ It is a **request-and-log** plugin: it records the customer's withdrawal declara
 * **Withdrawal-period check**: configurable period (statutory minimum 14 days), measured from delivery (order completion, or a real delivery date from the `withdraw/delivery_date` filter) or, if never completed, from the order date. An order of only virtual products (services, digital content) counts from the order date, the day the contract is concluded (Directive 2011/83/EU Art. 9(2)(a) and (c)). Counted under Regulation 1182/71 Art. 3: the start day does not count, the period ends at midnight of its last day, and a last day on a Saturday or Sunday moves to the Monday. Optional grace days, and an advisory mode that accepts a late declaration and flags it instead of refusing it.
 * **Products the right does not cover (Art. 16(c) to (e))**: mark a product or a whole category as made to specification, perishable or sealed for hygiene reasons. The product page says so before purchase (Art. 6(1)(k)); made-to-specification and perishable items drop out of the withdrawal form, sealed items stay in it with a notice, because the right is only lost once the seal is broken after delivery.
 * **Declarations that match no order (optional)**: off by default. With it on, a customer whose order number or email does not match can still send the declaration with a description of the goods. It is logged as not matched, the shop is emailed, the customer gets a short acknowledgement (date, time and receipt code, none of the typed text), and you match it by hand.
-* **Admin log**: a WooCommerce > Withdrawal Requests screen lists every request with its items, customer and status (pending, accepted, rejected, processed, or cancelled by the customer), filterable by status, searchable by email or order number and paged, with a detail screen per request showing the stored declaration and the reason the customer gave. When a customer cancels a pending request by post or phone, the shop marks it cancelled there; no email goes out.
+* **Admin log**: a WooCommerce > Withdrawal Requests screen lists every request with its items, customer and status (pending, accepted, partially accepted, rejected, processed, or cancelled by the customer), filterable by status, searchable by email or order number and paged, with a detail screen per request showing the stored declaration and the reason the customer gave. When a customer cancels a pending request by post or phone, the shop marks it cancelled there; no email goes out.
 * **A rejection has to say why**: the reason is required before a request can be rejected, is kept with the request, and is printed in the email the customer receives.
+* **Decide item by item**: on the request's detail screen, accept or reject each declared item, with a required reason for every item you reject. All accepted makes the request accepted, all rejected makes it rejected, a mix makes it partially accepted. The customer sees each item's decision and reason on the status page and in the status email, and a rejected item no longer counts as declared.
+* **Declarations received by phone, post, email or in person**: record them from the order screen (a "Withdrawal declarations" box with an "Add declaration" button) or from the request log. Choose the items and quantities, the channel and the date and time you received it; your refund deadline counts from that date (Directive 2011/83/EU, Art. 13(1)). A declaration flagged as late was still in time if it was sent before the period ended (Art. 11(2)), so check when it was sent. It writes an order note, appears in the log like any other request, fires the same `withdraw/declared` action, and can send the customer the usual acknowledgement (a checkbox, on by default).
+* **Optional "Withdrawal" order status**: off by default. Turn it on and the order moves to a "Withdrawal" status, with an order note, when a declaration is accepted in full or when it is marked processed, whichever you choose. Works with HPOS and with posts storage. A partly accepted declaration never moves the order, also not when it is later marked processed. WooCommerce only allows downloads on completed orders, so downloads of an order in Withdrawal stop. WooCommerce Analytics are left as they are; the refund you make is what changes the figures.
 * **WooCommerce emails**: eight of them, each with its own entry under WooCommerce > Settings > Emails, using your store template, logo and footer. The declaration acknowledgement, the shop notification, one per request status, the guest access link, and the shop notice when a customer cancels. Any of them can be reworded, restyled or switched off on its own.
 * **The acknowledgement is a record**: it repeats the declaration back in the exact words the customer confirmed, stored at the time, with the date and time of submission, which is what Art. 11a(4) asks for.
 * **Return information (Art. 14(1))**: the acceptance message states where to send the goods, taken from a return address field or your store address, the deadline counted from the day the customer declared, and who bears the direct cost of the return. That last one says nothing until you choose it, because you may only charge the customer if you told them before the sale.
@@ -54,7 +57,7 @@ The PDF uses a subset of DejaVu Sans (Bitstream Vera and Arev font licenses, GPL
 == Installation ==
 
 1. Install and activate WooCommerce.
-2. Install and activate Plogins Withdraw.
+2. Install and activate Withdraw.
 3. On a fresh install the plugin creates a draft page called "Withdrawal" with the `[withdraw_form]` shortcode, selects it as the withdrawal form page and turns the footer link on. Review that page and publish it: until it is published no withdrawal link is shown anywhere. On an existing install nothing changes; create a page with the `[withdraw_form]` shortcode yourself if you have none.
 4. Go to **WooCommerce > Withdrawal**, check the withdrawal form page, set the withdrawal period and eligible order statuses, and adjust the notification email and legal texts.
 5. Still on that screen, fill in the return address and say who pays to send goods back, so the acceptance message can carry the Art. 14(1) information.
@@ -102,9 +105,16 @@ Yes. Orders are read through the WooCommerce order API, which is HPOS-compatible
 
 == Translations ==
 
-Plogins Withdraw is fully translatable and ships the `plogins-withdraw.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
+Withdraw is fully translatable and ships the `plogins-withdraw.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.14.0 =
+* New: per-item decisions. Accept or reject each declared item on the request's detail screen, with a required reason for each rejected item. A mix sets the new "Partially accepted" status. The status page, the acceptance email (which now also answers a partial acceptance, with its own subject) and the other status emails list each item's decision. Rejected items no longer count as declared. A whole-request decision still works and now applies to every item.
+* New: record a declaration received by phone, post, email or in person, from a box on the order screen (HPOS and posts) or with "Add declaration" in the request log. Stores the channel and the date and time received, writes an order note, fires `withdraw/declared`, and sends the acknowledgement unless you untick it (new `withdraw/send_acknowledgement` filter). The shop notification is not sent for these.
+* New: optional "Withdrawal" order status (`wc-withdrawal`), set on full acceptance or on processing, with an order note. Stays registered once used; uninstalling moves such orders back to Completed.
+* Changed: the display name is now "Withdraw - Right of Withdrawal Button for WooCommerce". The slug and text domain are unchanged.
+* CSV export gains a Channel column and each item's decision.
 
 = 1.13.2 =
 * Plugins list shows shortcuts to the settings screens.
@@ -283,6 +293,9 @@ Plogins Withdraw is fully translatable and ships the `plogins-withdraw.pot` temp
 * Initial release: `[withdraw_form]` shortcode (order lookup + full/partial item selection), My Account withdrawal button, configurable withdrawal period and eligible statuses, admin request log with statuses, customer and shop emails, editable model withdrawal text. HPOS + Blocks compatible.
 
 == Upgrade Notice ==
+
+= 1.14.0 =
+Decide a request item by item, record declarations received by phone or post, and an optional Withdrawal order status. Adds a database column.
 
 = 1.13.0 =
 The shop can record a cancellation received by post or phone, and the one-time order link now leads guests to their existing requests.
