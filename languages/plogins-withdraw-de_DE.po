@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Plogins Withdraw - EU Right of Withdrawal & Returns for "
 "WooCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plogins-withdraw\n"
-"POT-Creation-Date: 2026-12-03T07:39:01+00:00\n"
+"POT-Creation-Date: 2026-12-04T13:51:17+00:00\n"
 "PO-Revision-Date: 2026-07-02T09:24:51+00:00\n"
 "Last-Translator: motylanogha <szatkowski.mariusz@gmail.com>\n"
 "Language-Team: German <de@li.org>\n"
@@ -2240,6 +2240,12 @@ msgstr ""
 #: blocks/button/block.json
 msgctxt "block keyword"
 msgid "revocation"
+msgstr ""
+
+#. translators: %s: link to the privacy notice
+#: src/Admin/Settings.php:540
+#, php-format
+msgid "What this plugin stores and sends is described at %s."
 msgstr ""
 
 #~ msgid "Plogins Withdraw requires WooCommerce to be installed and active."
