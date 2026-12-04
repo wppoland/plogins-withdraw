@@ -107,6 +107,12 @@ Yes. Orders are read through the WooCommerce order API, which is HPOS-compatible
 
 Withdraw is fully translatable and ships the `plogins-withdraw.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
+== Privacy ==
+
+Withdraw stores each withdrawal declaration (name, email, items, reason, declaration text) in its own table in your WordPress database, keeps short-lived hashed rate-limit counters, and emails customers and the shop through WooCommerce's mailer; it sets no cookies and sends no data off-site.
+
+Full details: [plogins.com/plogins-withdraw/privacy/](https://plogins.com/plogins-withdraw/privacy/)
+
 == Changelog ==
 
 = 1.15.1 =
