@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.15.1
+Stable tag: 1.15.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,11 +109,14 @@ Withdraw is fully translatable and ships the `plogins-withdraw.pot` template. Tr
 
 == Privacy ==
 
-Withdraw stores each withdrawal declaration (name, email, items, reason, declaration text) in its own table in your WordPress database, keeps short-lived hashed rate-limit counters, and emails customers and the shop through WooCommerce's mailer; it sets no cookies and sends no data off-site.
+Withdraw stores each withdrawal declaration (name, email, items, reason, declaration text) in its own table in your WordPress database, keeps short-lived hashed rate-limit counters, and emails customers and the shop through WooCommerce's mailer; it sets no cookies and sends no data off-site. Deleting the plugin removes the declarations table and settings, but keeps the digital content consent recorded on each order and the exclusion reason on order items, because they are legal records of what the customer agreed to.
 
 Full details: [plogins.com/plogins-withdraw/privacy/](https://plogins.com/plogins-withdraw/privacy/)
 
 == Changelog ==
+
+= 1.15.2 =
+* Fixed: the privacy notes now say that deleting the plugin keeps the digital content consent saved on each order and the exclusion reason on order items, as legal records.
 
 = 1.15.1 =
 * Uninstall moves orders out of the Withdrawal status in batches of 100 instead of loading them all at once.
