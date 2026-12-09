@@ -6,6 +6,7 @@ namespace Withdraw\Admin;
 
 use Withdraw\Contract\HasHooks;
 use Withdraw\Service\DigitalConsentService;
+use Withdraw\Service\OrderItemName;
 
 defined('ABSPATH') || exit;
 
@@ -124,7 +125,7 @@ final class OrderConsentPanel implements HasHooks
             }
 
             $rows[] = [
-                'name'  => (string) $item->get_name(),
+                'name'  => OrderItemName::of($item),
                 'begun' => $this->consent->supplyBegun($order, $item),
             ];
         }

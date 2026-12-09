@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.15.2
+Stable tag: 1.15.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,9 @@ Withdraw stores each withdrawal declaration (name, email, items, reason, declara
 Full details: [plogins.com/plogins-withdraw/privacy/](https://plogins.com/plogins-withdraw/privacy/)
 
 == Changelog ==
+
+= 1.15.3 =
+* Fixed: the withdrawal form shows product names in the language the customer is reading, not the language the order was placed in. It runs the name through `woocommerce_order_item_name`, which WPML and Polylang for WooCommerce hook, and otherwise uses the translation of the product when the plugin reports one. A product renamed after the order, or one with no translation, keeps the name the order recorded; a variation keeps its attributes. The name saved with the declaration matches what the customer saw, so the confirmation and the PDF agree.
 
 = 1.15.2 =
 * Fixed: the privacy notes now say that deleting the plugin keeps the digital content consent saved on each order and the exclusion reason on order items, as legal records.
