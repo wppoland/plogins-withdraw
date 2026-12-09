@@ -303,7 +303,7 @@ final class WithdrawalService implements HasHooks
             $items[] = [
                 'item_id'    => (int) $itemId,
                 'product_id' => (int) $item->get_product_id(),
-                'name'       => (string) $item->get_name(),
+                'name'       => OrderItemName::of($item),
                 'qty'        => min($qty, $remaining[(int) $itemId]),
             ];
         }
@@ -435,7 +435,7 @@ final class WithdrawalService implements HasHooks
             $open = (int) $item->get_quantity() - ($committed[(int) $itemId] ?? 0);
             $want = min(absint($qty[(int) $itemId] ?? 0), $open);
             if ($want > 0) {
-                $items[] = ['item_id' => (int) $itemId, 'product_id' => (int) $item->get_product_id(), 'name' => (string) $item->get_name(), 'qty' => $want];
+                $items[] = ['item_id' => (int) $itemId, 'product_id' => (int) $item->get_product_id(), 'name' => OrderItemName::of($item), 'qty' => $want];
             }
         }
         if ($items === [] || ! in_array($channel, RequestRepository::CHANNELS, true)) {

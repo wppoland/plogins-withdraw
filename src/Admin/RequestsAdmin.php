@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Withdraw\Admin;
 
 use Withdraw\Contract\HasHooks;
+use Withdraw\Service\OrderItemName;
 use Withdraw\Service\RequestRepository;
 use Withdraw\Service\ReturnPolicy;
 use Withdraw\Service\WithdrawalService;
@@ -922,7 +923,7 @@ final class RequestsAdmin implements HasHooks
                         }
                         $left = max(0, (int) $item->get_quantity() - ($committed[(int) $itemId] ?? 0)); ?>
                         <tr>
-                            <td><label for="withdraw-qty-<?php echo (int) $itemId; ?>"><?php echo esc_html($item->get_name()); ?></label></td>
+                            <td><label for="withdraw-qty-<?php echo (int) $itemId; ?>"><?php echo esc_html(OrderItemName::of($item)); ?></label></td>
                             <td><?php echo (int) $left; ?></td>
                             <td><input type="number" id="withdraw-qty-<?php echo (int) $itemId; ?>" name="qty[<?php echo (int) $itemId; ?>]" min="0" max="<?php echo (int) $left; ?>" value="0" <?php disabled($left, 0); ?>></td>
                         </tr>

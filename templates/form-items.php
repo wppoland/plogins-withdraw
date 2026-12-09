@@ -88,7 +88,7 @@ defined('ABSPATH') || exit;
                     ++$withdraw_skipped;
                 }
                 if ($withdraw_reason !== '' && $withdraw_reason !== 'digital') {
-                    $withdraw_other[] = [$withdraw_item->get_name(), $withdraw_reason];
+                    $withdraw_other[] = [\Withdraw\Service\OrderItemName::of($withdraw_item), $withdraw_reason];
                 }
                 // Hidden here, refused on the server too: the row is only
                 // presentation, WithdrawalService::selectedItems() is the rule.
@@ -99,7 +99,7 @@ defined('ABSPATH') || exit;
                 $withdraw_max = (int) $withdraw_remaining[(int) $withdraw_item_id]; ?>
                 <tr>
                     <td>
-                        <?php echo esc_html($withdraw_item->get_name()); ?>
+                        <?php echo esc_html(\Withdraw\Service\OrderItemName::of($withdraw_item)); ?>
                         <?php if (in_array((int) $withdraw_item_id, $withdraw_sealed, true)) : ?>
                             <br><small class="withdraw-form__sealed"><?php echo esc_html(\Withdraw\Service\ProductExclusion::notice('sealed')); ?></small>
                         <?php endif; ?>
@@ -108,7 +108,7 @@ defined('ABSPATH') || exit;
                     <td>
                         <input type="number" min="0" max="<?php echo esc_attr((string) $withdraw_max); ?>" value="0"
                             name="withdraw_qty[<?php echo (int) $withdraw_item_id; ?>]"
-                            aria-label="<?php echo esc_attr(sprintf(/* translators: %s: product */ __('Withdraw quantity for %s', 'plogins-withdraw'), $withdraw_item->get_name())); ?>">
+                            aria-label="<?php echo esc_attr(sprintf(/* translators: %s: product */ __('Withdraw quantity for %s', 'plogins-withdraw'), \Withdraw\Service\OrderItemName::of($withdraw_item))); ?>">
                     </td>
                 </tr>
             <?php endforeach; ?>
