@@ -73,9 +73,11 @@ final class OrderItemName
             return $name;
         }
 
-        // A variation: keep the attribute suffix the order recorded.
-        $original = $item->get_product();
-        $originalName = $original instanceof \WC_Product ? (string) $original->get_name() : '';
+        // A variation: keep the attribute suffix the order recorded. The
+        // parent is read by id, because the order line's own product is the
+        // variation, whose name already carries the attributes.
+        $parent = wc_get_product($productId);
+        $originalName = $parent instanceof \WC_Product ? (string) $parent->get_name() : '';
 
         if ('' === $originalName || 0 !== strpos($stored, $originalName)) {
             return $stored;

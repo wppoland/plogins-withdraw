@@ -128,13 +128,17 @@ namespace {
     );
     assert('Filiżanka' === OrderItemName::of($plain), 'the translated product name is used');
 
-    // 5. A variation keeps the attribute suffix the order recorded.
-    $variation = new WC_Order_Item_Product('Tasse - Blau, XL', 10, 55, new WC_Product('Tasse'));
+    // 5. A variation keeps the attribute suffix the order recorded. The order
+    //    line's own product is the variation, whose name already carries the
+    //    attributes, so the parent has to be read by id.
+    $GLOBALS['products'][10] = new WC_Product('Tasse');
+    $variation = new WC_Order_Item_Product('Tasse - Blau, XL', 10, 55, new WC_Product('Tasse - Blau, XL'));
     assert('Filiżanka - Blau, XL' === OrderItemName::of($variation), 'a translated variation keeps its attributes');
 
     // 6. A stored name that does not start with the product name is left alone,
     //    rather than replacing what the order says with a guess.
-    $renamed = new WC_Order_Item_Product('Alte Tasse - Blau', 10, 55, new WC_Product('Neue Tasse'));
+    $GLOBALS['products'][10] = new WC_Product('Neue Tasse');
+    $renamed = new WC_Order_Item_Product('Alte Tasse - Blau', 10, 55, new WC_Product('Alte Tasse - Blau'));
     assert('Alte Tasse - Blau' === OrderItemName::of($renamed), 'an unrebuildable variation keeps the stored name');
 
     // 7. A product deleted from the catalogue falls back to the stored name.
