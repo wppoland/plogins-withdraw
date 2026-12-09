@@ -19,10 +19,13 @@ defined('ABSPATH') || exit;
  * 1. `woocommerce_order_item_name`, the filter WooCommerce core itself applies
  *    when it prints an item, and the one WPML and Polylang for WooCommerce
  *    hook. When one of them rewrites the name, that answer wins.
- * 2. The product itself, read again in the current language. Only done when a
- *    multilingual plugin is active, so a monolingual shop always keeps exactly
- *    the name stored on the order (a product renamed after the order must not
- *    rewrite the record of what was bought).
+ * 2. The translation of the product, which the multilingual plugin knows by
+ *    id. Used only when it is a different product, never as a fresh read of the
+ *    same one: a product renamed after the order must not change the record of
+ *    what was bought. A monolingual shop never reaches this step.
+ *
+ * A variation keeps the attribute suffix the order recorded ("Shirt - Blue,
+ * XL"), so the translated parent name is only prefixed, never substituted.
  *
  * existing-checked: src/Service/WithdrawalService.php - the name is read there
  * and printed in templates, admin and emails, so a per-call-site copy of this
@@ -47,17 +50,69 @@ final class OrderItemName
             return $filtered;
         }
 
-        $product = $item->get_product();
+        $productId = (int) $item->get_product_id();
+        $translatedId = self::translatedId($productId);
 
-        if ($product instanceof \WC_Product) {
-            $translated = trim((string) $product->get_name());
+        if ($translatedId <= 0 || $translatedId === $productId) {
+            return $stored;
+        }
 
-            if ('' !== $translated) {
-                return $translated;
+        $translated = wc_get_product($translatedId);
+
+        if (! $translated instanceof \WC_Product) {
+            return $stored;
+        }
+
+        $name = trim((string) $translated->get_name());
+
+        if ('' === $name) {
+            return $stored;
+        }
+
+        if ((int) $item->get_variation_id() <= 0) {
+            return $name;
+        }
+
+        // A variation: keep the attribute suffix the order recorded.
+        $original = $item->get_product();
+        $originalName = $original instanceof \WC_Product ? (string) $original->get_name() : '';
+
+        if ('' === $originalName || 0 !== strpos($stored, $originalName)) {
+            return $stored;
+        }
+
+        return $name . substr($stored, strlen($originalName));
+    }
+
+    /**
+     * The product id in the current language, or the same id when there is no
+     * translation. Both WPML and Polylang answer for the current language.
+     */
+    private static function translatedId(int $productId): int
+    {
+        if ($productId <= 0) {
+            return 0;
+        }
+
+        /**
+         * WPML's lookup, also the filter its own `wpml_object_id` wrappers use.
+         * Returns the original id when the product is not translated.
+         */
+        $translated = apply_filters('wpml_object_id', $productId, 'product', true);
+
+        if (is_numeric($translated) && (int) $translated > 0) {
+            return (int) $translated;
+        }
+
+        if (function_exists('pll_get_post')) {
+            $polylang = pll_get_post($productId);
+
+            if (is_numeric($polylang) && (int) $polylang > 0) {
+                return (int) $polylang;
             }
         }
 
-        return $stored;
+        return $productId;
     }
 
     /**

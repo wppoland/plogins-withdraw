@@ -3,10 +3,11 @@
  * Order item names in the language the page is read in (1.15.3).
  *
  * Standalone, unlike the wp-env checks next to it: what is under test is one
- * pure function of an order item, and the three branches (a translation plugin
- * rewrites the name, no translation plugin, a translation plugin that rewrites
- * nothing) are cheaper to stub here than to set up in a live shop. The wp-env
- * checks cannot run on a machine without Docker; this one always can.
+ * pure function of an order item, and the branches (a translation plugin
+ * rewrites the name, no translation plugin, no translation for the product, a
+ * translated variation) are cheaper to stub here than to set up in a live
+ * shop. The wp-env checks cannot run on a machine without Docker; this one
+ * always can.
  *
  * Run:  php tests/order-item-name-check.php
  *
@@ -23,8 +24,11 @@ namespace {
     ini_set('zend.assertions', '1');
     ini_set('assert.exception', '1');
 
-    /** @var list<string> */
+    /** @var array<string, callable> */
     $GLOBALS['filters'] = [];
+
+    /** @var array<int, WC_Product> */
+    $GLOBALS['products'] = [];
 
     function add_filter_for_check(string $hook, callable $callback): void
     {
@@ -36,11 +40,18 @@ namespace {
         return isset($GLOBALS['filters'][$hook]) ? $GLOBALS['filters'][$hook]($value, ...$args) : $value;
     }
 
+    function wc_get_product(int $id): WC_Product|false
+    {
+        return $GLOBALS['products'][$id] ?? false;
+    }
+
     class WC_Order_Item_Product
     {
         public function __construct(
             private string $storedName,
-            private ?WC_Product $product = null,
+            private int $productId,
+            private int $variationId = 0,
+            private ?WC_Product $original = null,
         ) {
         }
 
@@ -49,21 +60,31 @@ namespace {
             return $this->storedName;
         }
 
+        public function get_product_id(): int
+        {
+            return $this->productId;
+        }
+
+        public function get_variation_id(): int
+        {
+            return $this->variationId;
+        }
+
         public function get_product(): ?WC_Product
         {
-            return $this->product;
+            return $this->original;
         }
     }
 
     class WC_Product
     {
-        public function __construct(private string $currentLanguageName)
+        public function __construct(private string $name)
         {
         }
 
         public function get_name(): string
         {
-            return $this->currentLanguageName;
+            return $this->name;
         }
     }
 }
@@ -73,12 +94,14 @@ namespace {
 
     use Withdraw\Service\OrderItemName;
 
-    $item = new WC_Order_Item_Product('Kaffeetasse', new WC_Product('Filiżanka'));
+    // A shop with no translation plugin, an order placed in German, product
+    // since renamed to "Kanne".
+    $GLOBALS['products'][10] = new WC_Product('Kanne');
+    $plain = new WC_Order_Item_Product('Kaffeetasse', 10, 0, new WC_Product('Kanne'));
 
-    // 1. Monolingual: the name stored on the order wins, even after a rename.
-    assert('Kaffeetasse' === OrderItemName::of($item), 'no translation plugin keeps the stored name');
+    assert('Kaffeetasse' === OrderItemName::of($plain), 'no translation plugin keeps the stored name');
 
-    // 2. Core filter rewrites the name (WPML/Polylang): that answer wins.
+    // 2. The core filter rewrites the name (WPML or Polylang): that answer wins.
     add_filter_for_check(
         'woocommerce_order_item_name',
         static function (string $name, WC_Order_Item_Product $line, bool $visible): string {
@@ -87,19 +110,37 @@ namespace {
             return 'Kubek';
         },
     );
-    assert('Kubek' === OrderItemName::of($item), 'the woocommerce_order_item_name filter wins');
+    assert('Kubek' === OrderItemName::of($plain), 'the woocommerce_order_item_name filter wins');
 
-    // 3. Translation plugin active but the name not rewritten by it: the
-    //    product in the current language is used instead.
+    // 3. A translation plugin that rewrites nothing, and no translation:
+    //    the stored name stays, even though the product was renamed.
     $GLOBALS['filters'] = [];
     if (! defined('POLYLANG_VERSION')) {
         define('POLYLANG_VERSION', '3.6');
     }
-    assert('Filiżanka' === OrderItemName::of($item), 'an active translation plugin falls back to the product name');
+    assert('Kaffeetasse' === OrderItemName::of($plain), 'no translation for the product keeps the stored name');
 
-    // 4. A product deleted from the catalogue leaves the stored name intact.
-    $orphan = new WC_Order_Item_Product('Kaffeetasse', null);
-    assert('Kaffeetasse' === OrderItemName::of($orphan), 'a deleted product keeps the stored name');
+    // 4. The product has a translation in the current language.
+    $GLOBALS['products'][20] = new WC_Product('Filiżanka');
+    add_filter_for_check(
+        'wpml_object_id',
+        static fn (int $id): int => 10 === $id ? 20 : $id,
+    );
+    assert('Filiżanka' === OrderItemName::of($plain), 'the translated product name is used');
+
+    // 5. A variation keeps the attribute suffix the order recorded.
+    $variation = new WC_Order_Item_Product('Tasse - Blau, XL', 10, 55, new WC_Product('Tasse'));
+    assert('Filiżanka - Blau, XL' === OrderItemName::of($variation), 'a translated variation keeps its attributes');
+
+    // 6. A stored name that does not start with the product name is left alone,
+    //    rather than replacing what the order says with a guess.
+    $renamed = new WC_Order_Item_Product('Alte Tasse - Blau', 10, 55, new WC_Product('Neue Tasse'));
+    assert('Alte Tasse - Blau' === OrderItemName::of($renamed), 'an unrebuildable variation keeps the stored name');
+
+    // 7. A product deleted from the catalogue falls back to the stored name.
+    $GLOBALS['products'][20] = null;
+    unset($GLOBALS['products'][20]);
+    assert('Kaffeetasse' === OrderItemName::of($plain), 'a missing translation keeps the stored name');
 
     echo "order item name: OK\n";
 }

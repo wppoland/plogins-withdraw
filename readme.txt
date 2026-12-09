@@ -116,7 +116,7 @@ Full details: [plogins.com/plogins-withdraw/privacy/](https://plogins.com/plogin
 == Changelog ==
 
 = 1.15.3 =
-* Fixed: the withdrawal form shows product names in the language the customer is reading, not the language the order was placed in. It runs the name through `woocommerce_order_item_name`, which WPML and Polylang for WooCommerce hook, and falls back to the product in the current language when they do not. The name saved with the declaration is in the same language, so the customer's confirmation and PDF match what they saw.
+* Fixed: the withdrawal form shows product names in the language the customer is reading, not the language the order was placed in. It runs the name through `woocommerce_order_item_name`, which WPML and Polylang for WooCommerce hook, and otherwise uses the translation of the product when the plugin reports one. A product renamed after the order, or one with no translation, keeps the name the order recorded; a variation keeps its attributes. The name saved with the declaration matches what the customer saw, so the confirmation and the PDF agree.
 
 = 1.15.2 =
 * Fixed: the privacy notes now say that deleting the plugin keeps the digital content consent saved on each order and the exclusion reason on order items, as legal records.
