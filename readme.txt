@@ -54,6 +54,8 @@ The PDF uses a subset of DejaVu Sans (Bitstream Vera and Arev font licenses, GPL
 * PHP 8.1 or later
 * WooCommerce 8.0 or later
 
+Reporting a security issue: email security@wppoland.com, and under our [coordinated disclosure policy](https://plogins.com/security/) we acknowledge reports within 72 hours, assess within 5 working days, and aim to patch or withdraw a confirmed critical issue within 7 days. Security updates are provided for 5 years from the release of each major version.
+
 == Installation ==
 
 1. Install and activate WooCommerce.
